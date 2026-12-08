@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, My Favourite Person ❤️</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes, Playfair Display, Caveat, Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FDF8F2',
+            cream: '#FAF3EB',
+            burgundy: '#6B1D2F',
+            deepRed: '#800020',
+            wine: '#4A0E1C',
+            dustyRose: '#D8A0A8',
+            softBlush: '#F4DCE0',
+            warmGold: '#D4AF37',
+          },
+          fontFamily: {
+            cursive: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Quicksand"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       CUSTOM VINTAGE ROMANTIC STYLES & ANIMATIONS
+       ========================================================================= */
+    :root {
+      --ivory: #FDF8F2;
+      --cream: #FAF3EB;
+      --burgundy: #6B1D2F;
+      --wine: #4A0E1C;
+      --dusty-rose: #D8A0A8;
+      --gold: #D4AF37;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--ivory);
+      color: var(--burgundy);
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    /* Polka Dot Background Pattern */
+    .bg-polka {
+      background-color: #FDF8F2;
+      background-image:
+        radial-gradient(rgba(107, 19, 37, 0.14) 2.2px, transparent 2.2px),
+        radial-gradient(rgba(216, 140, 154, 0.22) 2.2px, #FDF8F2 2.2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* Burgundy Gingham Pattern for Corners & Accents */
+    .gingham-pattern {
+      background-color: #FDF8F2;
+      background-image:
+        linear-gradient(90deg, rgba(107, 19, 37, 0.22) 50%, transparent 50%),
+        linear-gradient(rgba(107, 19, 37, 0.22) 50%, transparent 50%);
+      background-size: 18px 18px;
+    }
+
+    /* Scrapbook Paper Texture */
+    .paper-sheet {
+      background: linear-gradient(135deg, #FFFDF9 0%, #FAF1E4 100%);
+      box-shadow: 0 12px 35px rgba(107, 19, 37, 0.14), inset 0 0 30px rgba(216, 140, 154, 0.12);
+    }
+
+    /* Page Transitions */
+    .page-section {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      animation: pageFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-section.active {
+      display: flex;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Floating Hearts & Sparkles */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-105vh) rotate(25deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .ambient-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(15deg); }
+    }
+
+    .sparkle-anim {
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+
+    /* Gentle Shake for Wrong Secret Code */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake-boxes {
+      animation: gentleShake 0.45s ease-in-out;
+    }
+
+    /* Envelope 3D Flap & Card Rise (Page 2) */
+    .envelope-container {
+      perspective: 1100px;
+      cursor: pointer;
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .envelope-container.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-letter-card {
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s;
+    }
+
+    .envelope-container.opened .envelope-letter-card {
+      transform: translateY(-75px) scale(1.04);
+    }
+
+    /* 3D Scrapbook Page Flip Animation (Page 3) */
+    .album-perspective {
+      perspective: 1800px;
+    }
+
+    @keyframes flipForward {
+      0% { transform: rotateY(0deg); }
+      50% { transform: rotateY(-90deg) scale(0.97); filter: brightness(0.92); }
+      100% { transform: rotateY(0deg); }
+    }
+
+    @keyframes flipBackward {
+      0% { transform: rotateY(0deg); }
+      50% { transform: rotateY(90deg) scale(0.97); filter: brightness(0.92); }
+      100% { transform: rotateY(0deg); }
+    }
+
+    .flipping-next {
+      animation: flipForward 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      transform-style: preserve-3d;
+    }
+
+    .flipping-prev {
+      animation: flipBackward 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      transform-style: preserve-3d;
+    }
+
+    /* Cute Bounce & Pulse Animations */
+    @keyframes softBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .animate-soft-bounce {
+      animation: softBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+      70% { transform: scale(1.06) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-pop-in {
+      animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Candle Flame Flicker & Smoke */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      25% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
+      50% { transform: scale(0.95, 1.08) rotate(-1deg); opacity: 0.9; }
+      75% { transform: scale(1.05, 0.96) rotate(3deg); opacity: 1; }
+    }
+
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: flameFlicker 0.85s ease-in-out infinite;
+    }
+
+    .candle-flame.wish-mode {
+      animation: flameFlicker 0.35s ease-in-out infinite;
+      filter: drop-shadow(0 0 8px #FFD166);
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.8; transform: translateY(0) scale(0.7); }
+      50% { opacity: 0.5; transform: translateY(-18px) translateX(5px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-38px) translateX(-4px) scale(1.4); }
+    }
+
+    .candle-smoke {
+      animation: smokeRise 2.2s ease-out infinite;
+    }
+
+    /* Gift Box Lid Pop (Gift 3) */
+    @keyframes lidFly {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-110px) rotate(-16deg) scale(0.9); opacity: 0; }
+    }
+
+    .gift-lid-open {
+      animation: lidFly 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Cloud Button Shape (Page 5) */
+    .cloud-btn {
+      border-radius: 50px;
+      box-shadow:
+        0 10px 25px rgba(107, 19, 37, 0.25),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    /* Interactive Heart Pop Game (Page 7) */
+    @keyframes floatTarget {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.07); }
+    }
+
+    .game-heart-btn {
+      animation: floatTarget 1.8s ease-in-out infinite;
+      transition: transform 0.15s ease;
+    }
+
+    .game-heart-btn:active {
+      transform: scale(0.8);
+    }
+
+    /* Custom Scrollbar for Letter Modal */
+    .vintage-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .vintage-scroll::-webkit-scrollbar-track {
+      background: #FAF3E8;
+      border-radius: 8px;
+    }
+    .vintage-scroll::-webkit-scrollbar-thumb {
+      background: #D88C9A;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body class="bg-polka selection:bg-dustyRose selection:text-white">
+
+  <!-- Ambient Floating Hearts Layer -->
+  <div id="ambient-hearts-layer" aria-hidden="true"></div>
+
+  <!-- Confetti / Burst Overlay Canvas -->
+  <canvas id="celebration-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- =========================================================================
+       FLOATING TOP-RIGHT CONTROLS: MUSIC TOGGLE & CUSTOMIZE DRAWER TRIGGER
+       ========================================================================= -->
+  <div class="fixed top-3 right-3 z-40 flex items-center gap-2">
+    <!-- Music / Sound Toggle -->
+    <button
+      id="music-toggle-btn"
+      onclick="toggleMusicBox()"
+      title="Toggle Music Box & Sounds"
+      class="bg-white/90 backdrop-blur-sm border-2 border-burgundy/20 text-burgundy hover:bg-burgundy hover:text-white transition-all rounded-full p-2.5 shadow-md flex items-center gap-1.5 text-xs font-semibold"
+    >
+      <span id="music-icon" class="text-base leading-none">🔇</span>
+      <span class="hidden sm:inline" id="music-label">Music Off</span>
+    </button>
+
+    <!-- Customize Gear Button -->
+    <button
+      onclick="openCustomizeModal()"
+      title="Customize Secret Code & Upload Photos"
+      class="bg-white/90 backdrop-blur-sm border-2 border-burgundy/20 text-burgundy hover:bg-burgundy hover:text-white transition-all rounded-full p-2.5 shadow-md flex items-center gap-1.5 text-xs font-semibold"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+      <span class="hidden sm:inline">Customize Photos 📸</span>
+    </button>
+  </div>
+
+  <!-- Reusable Burgundy Gingham Corner Component (Injected via JS into polka pages) -->
+  <template id="gingham-corners-template">
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <!-- Top Left Corner -->
+      <div class="gingham-pattern w-24 h-24 sm:w-36 sm:h-36 absolute -top-12 -left-12 sm:-top-16 sm:-left-16 rotate-45 border-b-4 border-burgundy/40 shadow-sm"></div>
+      <!-- Top Right Corner -->
+      <div class="gingham-pattern w-24 h-24 sm:w-36 sm:h-36 absolute -top-12 -right-12 sm:-top-16 sm:-right-16 -rotate-45 border-b-4 border-burgundy/40 shadow-sm"></div>
+      <!-- Bottom Left Corner -->
+      <div class="gingham-pattern w-24 h-24 sm:w-36 sm:h-36 absolute -bottom-12 -left-12 sm:-bottom-16 sm:-left-16 -rotate-45 border-t-4 border-burgundy/40 shadow-sm"></div>
+      <!-- Bottom Right Corner -->
+      <div class="gingham-pattern w-24 h-24 sm:w-36 sm:h-36 absolute -bottom-12 -right-12 sm:-bottom-16 sm:-right-16 rotate-45 border-t-4 border-burgundy/40 shadow-sm"></div>
+    </div>
+  </template>
+
+  <!-- =========================================================================
+       PAGE 1 – SECRET BIRTHDAY LOCK SCREEN
+       ========================================================================= -->
+  <section id="page-1" class="page-section active flex-col items-center justify-center px-4 py-10 bg-ivory">
+    <div class="relative z-10 w-full max-w-md bg-white rounded-3xl shadow-2xl border-t-[14px] border-burgundy px-6 py-9 sm:px-10 sm:py-11 text-center overflow-hidden">
+      <!-- Decorative Corner Sparkles -->
+      <span class="sparkle-anim absolute top-5 left-5 text-warmGold text-xl">✦</span>
+      <span class="sparkle-anim absolute top-7 right-6 text-dustyRose text-lg" style="animation-delay: 0.8s;">♥</span>
+      <span class="sparkle-anim absolute bottom-5 left-7 text-dustyRose text-base" style="animation-delay: 1.4s;">♥</span>
+      <span class="sparkle-anim absolute bottom-6 right-6 text-warmGold text-xl" style="animation-delay: 0.4s;">✦</span>
+
+      <!-- Cute Burgundy Lock SVG Icon -->
+      <div class="mx-auto mb-4 w-16 h-16 rounded-full bg-softBlush/60 flex items-center justify-center shadow-inner animate-soft-bounce">
+        <svg class="w-9 h-9 text-burgundy" viewBox="0 0 64 64" fill="none">
+          <path d="M20 28V20C20 13.3726 25.3726 8 32 8C38.6274 8 44 13.3726 44 20V28" stroke="#6B1325" stroke-width="4.5" stroke-linecap="round"/>
+          <rect x="14" y="26" width="36" height="28" rx="8" fill="#6B1325"/>
+          <path d="M32 36C30.3 33.8 27 34.4 27 37.2C27 39.8 32 43.5 32 43.5C32 43.5 37 39.8 37 37.2C37 34.4 33.7 33.8 32 36Z" fill="#FDF8F2"/>
+        </svg>
+      </div>
+
+      <!-- Elegant Cursive Heading -->
+      <h1 class="font-cursive text-5xl sm:text-6xl text-burgundy mb-1 leading-tight">
+        Happy Birthday
+      </h1>
+      <p class="font-hand text-2xl sm:text-3xl text-wine/90 mb-7">
+        to my favourite person ❤️
+      </p>
+
+      <!-- Divider -->
+      <div class="flex items-center justify-center gap-3 mb-5">
+        <span class="h-[1px] w-10 bg-burgundy/25"></span>
+        <span class="text-xs tracking-[0.2em] font-bold text-burgundy uppercase">
+          Enter Our Secret Code To Open
+        </span>
+        <span class="h-[1px] w-10 bg-burgundy/25"></span>
+      </div>
+
+      <!-- 4 Individual Password Input Boxes (Secret Code: 1224) -->
+      <div id="code-inputs-container" class="flex justify-center gap-3 sm:gap-4 mb-4">
+        <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 1" class="code-box w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl sm:text-3xl font-bold text-burgundy bg-ivory border-2 border-burgundy/30 rounded-xl focus:border-burgundy focus:ring-2 focus:ring-dustyRose/50 focus:outline-none transition-all shadow-sm" />
+        <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 2" class="code-box w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl sm:text-3xl font-bold text-burgundy bg-ivory border-2 border-burgundy/30 rounded-xl focus:border-burgundy focus:ring-2 focus:ring-dustyRose/50 focus:outline-none transition-all shadow-sm" />
+        <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 3" class="code-box w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl sm:text-3xl font-bold text-burgundy bg-ivory border-2 border-burgundy/30 rounded-xl focus:border-burgundy focus:ring-2 focus:ring-dustyRose/50 focus:outline-none transition-all shadow-sm" />
+        <input type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 4" class="code-box w-12 h-14 sm:w-14 sm:h-16 text-center text-2xl sm:text-3xl font-bold text-burgundy bg-ivory border-2 border-burgundy/30 rounded-xl focus:border-burgundy focus:ring-2 focus:ring-dustyRose/50 focus:outline-none transition-all shadow-sm" />
+      </div>
+
+      <!-- Error / Feedback Message -->
+      <p id="lock-feedback" class="min-h-[28px] font-hand text-xl sm:text-2xl text-deepRed font-semibold transition-all mb-2"></p>
+
+      <!-- Hint Prompt (Appears on wrong attempt or anytime if needed) -->
+      <div id="hint-prompt-box" class="hidden mt-2 bg-softBlush/45 border border-dustyRose/50 rounded-2xl p-3 animate-pop-in">
+        <p class="text-xs sm:text-sm font-semibold text-burgundy mb-2">Do you need a hint? 🥺</p>
+        <button
+          type="button"
+          onclick="revealSecretHint()"
+          class="bg-burgundy hover:bg-wine text-ivory text-xs font-bold px-4 py-1.5 rounded-full shadow-sm transition-all"
+        >
+          Yes, show hint 💡
+        </button>
+        <p id="secret-hint-revealed" class="hidden font-hand text-xl sm:text-2xl text-deepRed font-bold mt-2">
+          "It's U and Me when we born" ❤️
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE 2 – THE BIRTHDAY INVITATION
+       ========================================================================= -->
+  <section id="page-2" class="page-section flex-col items-center justify-center px-4 py-10 bg-gradient-to-br from-[#3B0814] via-[#4A0E1C] to-[#800020] text-ivory">
+    <div class="relative z-10 w-full max-w-lg flex flex-col items-center text-center">
+      <!-- Floating Decorative Hearts -->
+      <div class="flex items-center gap-4 mb-6 text-dustyRose text-2xl animate-pulse">
+        <span>♥</span>
+        <span class="text-warmGold text-lg">✦</span>
+        <span>♥</span>
+      </div>
+
+      <!-- Main Scene: Vintage Camera (Left) + White Envelope (Center) + Red Rose Bouquet (Right) -->
+      <div class="relative flex items-center justify-center w-full my-4">
+        <!-- Left Cute Vintage Camera SVG -->
+        <div class="hidden xs:block sm:block -mr-4 sm:-mr-6 z-20 transform -rotate-12 animate-soft-bounce" style="animation-delay: 0.3s;">
+          <svg class="w-20 h-20 sm:w-28 sm:h-28 drop-shadow-xl" viewBox="0 0 120 120" fill="none">
+            <rect x="18" y="36" width="84" height="58" rx="14" fill="#FDF8F2" stroke="#D88C9A" stroke-width="3"/>
+            <rect x="18" y="52" width="84" height="26" fill="#D88C9A" opacity="0.35"/>
+            <rect x="34" y="26" width="24" height="12" rx="4" fill="#D4AF37"/>
+            <circle cx="86" cy="46" r="5" fill="#80182D"/>
+            <circle cx="60" cy="65" r="21" fill="#6B1325" stroke="#D4AF37" stroke-width="4"/>
+            <circle cx="60" cy="65" r="13" fill="#3D0914"/>
+            <circle cx="55" cy="60" r="4" fill="#FFFFFF" opacity="0.7"/>
+            <!-- Little Heart Flash -->
+            <path d="M95 24C93.2 21.8 89.5 22.4 89.5 25.3C89.5 28 95 32 95 32C95 32 100.5 28 100.5 25.3C100.5 22.4 96.8 21.8 95 24Z" fill="#F4DCE0"/>
+          </svg>
+        </div>
+
+        <!-- Center Interactive White Envelope -->
+        <div id="birthday-envelope" onclick="openBirthdayEnvelope()" class="envelope-container relative w-64 h-44 sm:w-80 sm:h-52 mx-auto select-none group">
+          <!-- Envelope Back -->
+          <div class="absolute inset-0 bg-[#F3E9DC] rounded-2xl shadow-2xl border-2 border-warmGold/40"></div>
+
+          <!-- Protruding Handwritten "Happy Birthday" Card Inside -->
+          <div class="envelope-letter-card absolute left-4 right-4 top-3 bottom-3 bg-white rounded-xl shadow-md border border-dustyRose/40 flex flex-col items-center justify-start pt-3 px-3 z-10">
+            <span class="text-xs uppercase tracking-widest text-dustyRose font-bold">For You ❤️</span>
+            <p class="font-cursive text-3xl sm:text-4xl text-burgundy mt-0.5">Happy Birthday</p>
+            <div class="w-12 h-0.5 bg-warmGold/60 my-1"></div>
+            <p class="font-hand text-base sm:text-lg text-wine">A little surprise inside...</p>
+          </div>
+
+          <!-- Envelope Front Pocket (Left, Right, Bottom Triangles) -->
+          <svg class="absolute inset-0 w-full h-full z-20 pointer-events-none rounded-2xl overflow-hidden" viewBox="0 0 320 208" preserveAspectRatio="none">
+            <!-- Left flap -->
+            <polygon points="0,0 165,112 0,208" fill="#FFFDF9" stroke="#EADBC8" stroke-width="1"/>
+            <!-- Right flap -->
+            <polygon points="320,0 155,112 320,208" fill="#FAF2E6" stroke="#EADBC8" stroke-width="1"/>
+            <!-- Bottom flap -->
+            <polygon points="0,208 160,96 320,208" fill="#FFFFFF" stroke="#E5D3BC" stroke-width="1.5"/>
+          </svg>
+
+          <!-- Envelope Top Flap -->
+          <div class="envelope-flap absolute top-0 left-0 right-0 h-28 sm:h-32 z-30 pointer-events-none">
+            <svg class="w-full h-full drop-shadow-md" viewBox="0 0 320 125" preserveAspectRatio="none">
+              <polygon points="0,0 320,0 160,118" fill="#FDF8F2" stroke="#E5D3BC" stroke-width="1.5"/>
+            </svg>
+            <!-- Burgundy Wax Heart Seal -->
+            <div class="absolute left-1/2 bottom-2 -translate-x-1/2 w-11 h-11 rounded-full bg-burgundy border-2 border-warmGold shadow-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+              <span class="text-ivory text-lg">❤️</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Cute Red Rose Bouquet SVG -->
+        <div class="hidden xs:block sm:block -ml-4 sm:-ml-6 z-20 transform rotate-12 animate-soft-bounce" style="animation-delay: 0.7s;">
+          <svg class="w-20 h-20 sm:w-28 sm:h-28 drop-shadow-xl" viewBox="0 0 120 120" fill="none">
+            <!-- Bouquet Paper Wrap -->
+            <polygon points="32,56 88,56 64,110 56,110" fill="#FDF8F2" stroke="#D88C9A" stroke-width="2.5"/>
+            <polygon points="40,56 80,56 60,106" fill="#F4DCE0"/>
+            <!-- Leaves -->
+            <ellipse cx="42" cy="46" rx="12" ry="6" transform="rotate(-30 42 46)" fill="#4A7C59"/>
+            <ellipse cx="78" cy="46" rx="12" ry="6" transform="rotate(30 78 46)" fill="#4A7C59"/>
+            <ellipse cx="60" cy="34" rx="10" ry="6" fill="#5C946E"/>
+            <!-- Red Roses -->
+            <circle cx="46" cy="48" r="13" fill="#9E1B32"/>
+            <path d="M41 48C41 44 51 44 51 48C51 52 43 52 43 47" stroke="#F4DCE0" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="74" cy="48" r="13" fill="#80182D"/>
+            <path d="M69 48C69 44 79 44 79 48C79 52 71 52 71 47" stroke="#F4DCE0" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="60" cy="38" r="15" fill="#B81D38"/>
+            <path d="M54 38C54 33 66 33 66 38C66 43 56 43 56 37" stroke="#FDF8F2" stroke-width="2" stroke-linecap="round"/>
+            <!-- Ribbon Bow -->
+            <path d="M52 82C44 77 42 87 52 85M68 82C76 77 78 87 68 85" stroke="#6B1325" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="60" cy="84" r="3.5" fill="#D4AF37"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Mobile Camera & Rose Row (Shown on extra small screens) -->
+      <div class="flex sm:hidden items-center justify-center gap-8 mt-2">
+        <span class="text-3xl">📸</span>
+        <span class="text-3xl">💐</span>
+      </div>
+
+      <!-- "Click me!" Call to Action -->
+      <button onclick="openBirthdayEnvelope()" class="mt-7 group flex flex-col items-center focus:outline-none">
+        <span class="font-hand text-3xl sm:text-4xl text-ivory tracking-wide group-hover:text-warmGold transition-colors animate-bounce">
+          Click me! 💌
+        </span>
+        <span class="text-xs text-softBlush/80 mt-1">Tap the envelope to open your invitation</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE 3 – OUR LITTLE MEMORY ALBUM 📖 (MULTI-SPREAD 3D FLIPPING SCRAPBOOK)
+       ========================================================================= -->
+  <section id="page-3" class="page-section flex-col items-center justify-center px-3 sm:px-6 py-12 bg-polka">
+    <div class="gingham-mount"></div>
+
+    <div class="relative z-10 w-full max-w-4xl album-perspective">
+      <!-- Album Title & Spread Counter -->
+      <div class="text-center mb-4">
+        <span id="album-spread-badge" class="inline-block bg-burgundy text-ivory text-xs uppercase tracking-widest px-3.5 py-1 rounded-full mb-1.5 shadow-sm">
+          Page 1 of 3 • Tap Pages to Flip
+        </span>
+        <h2 class="font-cursive text-4xl sm:text-5xl text-burgundy">Our Little Memory Album 📖</h2>
+      </div>
+
+      <!-- Open Two-Page Scrapbook Spread -->
+      <div id="scrapbook-spread-wrapper" class="relative grid grid-cols-1 md:grid-cols-2 bg-burgundy/95 p-2.5 sm:p-4 rounded-3xl shadow-2xl border-2 border-warmGold/50">
+        
+        <!-- Center Metallic Binder Rings -->
+        <div class="hidden md:flex flex-col justify-evenly items-center absolute left-1/2 top-6 bottom-6 -translate-x-1/2 z-30 pointer-events-none">
+          <div class="w-9 h-3.5 rounded-full bg-gradient-to-r from-gray-300 via-white to-gray-400 shadow-md border border-gray-400"></div>
+          <div class="w-9 h-3.5 rounded-full bg-gradient-to-r from-gray-300 via-white to-gray-400 shadow-md border border-gray-400"></div>
+          <div class="w-9 h-3.5 rounded-full bg-gradient-to-r from-gray-300 via-white to-gray-400 shadow-md border border-gray-400"></div>
+          <div class="w-9 h-3.5 rounded-full bg-gradient-to-r from-gray-300 via-white to-gray-400 shadow-md border border-gray-400"></div>
+          <div class="w-9 h-3.5 rounded-full bg-gradient-to-r from-gray-300 via-white to-gray-400 shadow-md border border-gray-400"></div>
+        </div>
+
+        <!-- ==================== SPREAD 1 ==================== -->
+        <!-- SPREAD 1 LEFT PAGE: 27th Birthday, Tiny Cake & Long-Distance Wishes -->
+        <div id="album-s1-left" onclick="flipAlbumPage(1)" class="album-page paper-sheet rounded-2xl md:rounded-r-none p-6 sm:p-8 flex flex-col items-center justify-between text-center relative border-b md:border-b-0 md:border-r border-burgundy/15 cursor-pointer">
+          <div class="w-24 h-5 bg-dustyRose/45 -rotate-2 rounded-sm -mt-8 mb-2 shadow-xs"></div>
+
+          <div>
+            <p class="font-serif italic text-sm tracking-wider text-deepRed font-semibold">Celebrating Your</p>
+            <div class="relative inline-block my-1">
+              <span id="display-age" class="font-cursive text-7xl sm:text-8xl text-burgundy drop-shadow-sm leading-none">27</span>
+              <span class="font-hand text-2xl text-warmGold font-bold absolute -top-1 -right-12 rotate-12">th Birthday!</span>
+            </div>
+            <p class="font-hand text-2xl sm:text-3xl text-burgundy font-bold">27th Birthday, My Papa! ✨</p>
+          </div>
+
+          <!-- Tiny Cute Birthday Cake SVG -->
+          <div class="my-3">
+            <svg class="w-24 h-24 mx-auto drop-shadow" viewBox="0 0 100 100" fill="none">
+              <ellipse cx="50" cy="84" rx="36" ry="7" fill="#EADBC8"/>
+              <rect x="24" y="54" width="52" height="28" rx="6" fill="#F4DCE0" stroke="#6B1D2F" stroke-width="2"/>
+              <path d="M24 62C30 68 36 58 42 64C48 70 54 58 60 64C66 70 72 58 76 62V54H24V62Z" fill="#6B1D2F"/>
+              <rect x="47" y="34" width="6" height="20" rx="2" fill="#D4AF37"/>
+              <path d="M50 22C50 22 55 28 55 31C55 33.8 52.8 35 50 35C47.2 35 45 33.8 45 31C45 28 50 22 50 22Z" fill="#FF9F1C"/>
+              <circle cx="35" cy="52" r="3" fill="#B81D38"/>
+              <circle cx="65" cy="52" r="3" fill="#B81D38"/>
+            </svg>
+          </div>
+
+          <!-- Long-Distance Birthday Wish -->
+          <div class="bg-ivory/95 rounded-2xl p-4 border border-dustyRose/50 shadow-inner">
+            <p class="font-hand text-xl sm:text-2xl text-burgundy leading-snug">
+              "Even miles apart today while you're travelling with family, my heart is right beside you ❤️"
+            </p>
+          </div>
+
+          <div class="mt-3 flex gap-2 text-dustyRose text-sm">
+            <span>★</span><span>♥</span><span>★</span>
+          </div>
+        </div>
+
+        <!-- SPREAD 1 RIGHT PAGE: Favourite Couple Polaroid Frame -->
+        <div id="album-s1-right" onclick="flipAlbumPage(1)" class="album-page paper-sheet rounded-2xl md:rounded-l-none p-6 sm:p-8 flex flex-col items-center justify-between relative cursor-pointer">
+          <span class="absolute top-4 right-5 text-2xl rotate-12 select-none">💖</span>
+          <span class="absolute bottom-14 left-5 text-xl -rotate-12 select-none">✨</span>
+          <span class="absolute top-1/2 right-4 text-xl rotate-6 select-none">✈️</span>
+
+          <p class="font-hand text-2xl text-deepRed font-bold mb-2">My Favourite View Forever...</p>
+
+          <!-- Tilted Polaroid Frame -->
+          <div onclick="event.stopPropagation()" class="relative bg-white p-3.5 pb-5 rounded-md shadow-xl border border-gray-200 transform -rotate-2 hover:rotate-0 transition-transform duration-300 max-w-[260px] w-full">
+            <div class="w-16 h-4 bg-burgundy/80 absolute -top-2 left-1/2 -translate-x-1/2 rotate-2 rounded-xs"></div>
+
+            <div onclick="triggerPhotoUpload('coupleMain')" class="relative w-full aspect-square bg-softBlush/40 rounded-xs overflow-hidden cursor-pointer group border border-burgundy/10">
+              <img id="photo-coupleMain" src="" alt="Our Couple Photo" class="hidden w-full h-full object-cover" />
+              <div id="placeholder-coupleMain" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#FDECEF] to-[#F7D6DC] p-3">
+                <svg class="w-36 h-36" viewBox="0 0 160 160" fill="none">
+                  <path d="M80 34C76 28 67 29 67 36C67 42 80 51 80 51C80 51 93 42 93 36C93 29 84 28 80 34Z" fill="#800020"/>
+                  <path d="M42 48C40 45 35 45.5 35 49C35 52 42 56.5 42 56.5C42 56.5 49 52 49 49C49 45.5 44 45 42 48Z" fill="#D8A0A8"/>
+                  <path d="M118 46C116 43 111 43.5 111 47C111 50 118 54.5 118 54.5C118 54.5 125 50 125 47C125 43.5 120 43 118 46Z" fill="#D8A0A8"/>
+                  <circle cx="62" cy="84" r="18" fill="#FAD7C3"/>
+                  <path d="M44 80C44 67 54 62 64 62C74 62 80 68 80 78C74 74 52 74 44 80Z" fill="#3D2314"/>
+                  <circle cx="57" cy="84" r="2" fill="#3D2314"/>
+                  <circle cx="68" cy="84" r="2" fill="#3D2314"/>
+                  <path d="M59 91Q62.5 94 66 91" stroke="#6B1D2F" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M40 132C40 114 49 105 62 105C75 105 82 114 82 132" fill="#6B1D2F"/>
+                  <path d="M80 78C80 63 90 58 100 58C112 58 120 66 120 82V112H80V78Z" fill="#4A2511"/>
+                  <circle cx="99" cy="86" r="17" fill="#FDE0CE"/>
+                  <circle cx="94" cy="86" r="2" fill="#3D2314"/>
+                  <circle cx="104" cy="86" r="2" fill="#3D2314"/>
+                  <path d="M96 92Q99 95 102 92" stroke="#800020" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M80 132C80 115 88 106 99 106C110 106 118 115 118 132" fill="#D8A0A8"/>
+                </svg>
+                <span class="text-[11px] font-semibold text-burgundy/80 bg-white/85 px-2.5 py-0.5 rounded-full">
+                  📷 Tap to add our photo
+                </span>
+              </div>
+              <div class="absolute inset-0 bg-burgundy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold">
+                Change Photo 📷
+              </div>
+            </div>
+
+            <p class="font-hand text-xl sm:text-2xl text-burgundy text-center mt-3">
+              My Papa & Me ❤️
+            </p>
+          </div>
+
+          <p class="text-xs text-burgundy/65 mt-3">Tap page or use arrows below to turn page →</p>
+        </div>
+
+        <!-- ==================== SPREAD 2 ==================== -->
+        <!-- SPREAD 2 LEFT PAGE -->
+        <div id="album-s2-left" onclick="flipAlbumPage(-1)" class="album-page hidden paper-sheet rounded-2xl md:rounded-r-none p-6 sm:p-8 flex-col items-center justify-between text-center relative border-b md:border-b-0 md:border-r border-burgundy/15 cursor-pointer">
+          <div class="w-24 h-5 bg-warmGold/45 rotate-1 rounded-sm -mt-8 mb-2"></div>
+          <h3 class="font-serif text-2xl text-burgundy font-bold">Distance Means Nothing</h3>
+
+          <div onclick="event.stopPropagation()" class="bg-white p-3 pb-4 rounded-md shadow-lg border border-gray-200 transform rotate-2 max-w-[230px] w-full my-3">
+            <div onclick="triggerPhotoUpload('album2')" class="relative aspect-square bg-softBlush/40 overflow-hidden cursor-pointer group">
+              <img id="photo-album2" src="" alt="Album Memory 2" class="hidden w-full h-full object-cover" />
+              <div id="placeholder-album2" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-softBlush to-cream text-burgundy p-2">
+                <span class="text-4xl mb-1">💌</span>
+                <span class="text-xs font-semibold">Tap to add couple photo</span>
+              </div>
+            </div>
+            <p class="font-hand text-xl text-burgundy mt-2">Our first birthday together 💕</p>
+          </div>
+
+          <p class="font-hand text-xl text-deepRed">
+            "No matter how many miles separate us today, you're always in my thoughts." ✨
+          </p>
+        </div>
+
+        <!-- SPREAD 2 RIGHT PAGE -->
+        <div id="album-s2-right" onclick="flipAlbumPage(1)" class="album-page hidden paper-sheet rounded-2xl md:rounded-l-none p-6 sm:p-8 flex-col items-center justify-between text-center relative cursor-pointer">
+          <span class="absolute top-4 right-5 text-2xl">🌹</span>
+          <h3 class="font-serif text-2xl text-burgundy font-bold">Why I Adore You</h3>
+
+          <div class="space-y-3 my-3 text-left w-full">
+            <div class="bg-white/90 p-3 rounded-xl border border-dustyRose/40 shadow-xs">
+              <p class="font-hand text-xl text-burgundy">🤫 Your calm, quiet charm that balances my endless chatter</p>
+            </div>
+            <div class="bg-white/90 p-3 rounded-xl border border-dustyRose/40 shadow-xs">
+              <p class="font-hand text-xl text-burgundy">🫶 How you care through actions louder than a thousand words</p>
+            </div>
+            <div class="bg-white/90 p-3 rounded-xl border border-dustyRose/40 shadow-xs">
+              <p class="font-hand text-xl text-burgundy">😊 That smile of yours that instantly makes my whole day</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-burgundy/65">Tap page to keep flipping →</p>
+        </div>
+
+        <!-- ==================== SPREAD 3 ==================== -->
+        <!-- SPREAD 3 LEFT PAGE -->
+        <div id="album-s3-left" onclick="flipAlbumPage(-1)" class="album-page hidden paper-sheet rounded-2xl md:rounded-r-none p-6 sm:p-8 flex-col items-center justify-between text-center relative border-b md:border-b-0 md:border-r border-burgundy/15 cursor-pointer">
+          <div class="w-24 h-5 bg-dustyRose/45 -rotate-1 rounded-sm -mt-8 mb-2"></div>
+          <h3 class="font-serif text-2xl text-burgundy font-bold">Here's To 27 & Forever</h3>
+
+          <div onclick="event.stopPropagation()" class="bg-white p-3 pb-4 rounded-md shadow-lg border border-gray-200 transform -rotate-2 max-w-[230px] w-full my-3">
+            <div onclick="triggerPhotoUpload('album3')" class="relative aspect-square bg-softBlush/40 overflow-hidden cursor-pointer group">
+              <img id="photo-album3" src="" alt="Album Memory 3" class="hidden w-full h-full object-cover" />
+              <div id="placeholder-album3" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-cream to-softBlush text-burgundy p-2">
+                <span class="text-4xl mb-1">🥂</span>
+                <span class="text-xs font-semibold">Tap to add favourite memory</span>
+              </div>
+            </div>
+            <p class="font-hand text-xl text-burgundy mt-2">Celebrating you, today & always ❤️</p>
+          </div>
+
+          <p class="font-hand text-xl text-deepRed">
+            "Safe travels at the wedding, handsome—come back to me soon!" 🥺💗
+          </p>
+        </div>
+
+        <!-- SPREAD 3 RIGHT PAGE -->
+        <div id="album-s3-right" class="album-page hidden paper-sheet rounded-2xl md:rounded-l-none p-6 sm:p-8 flex-col items-center justify-center text-center relative">
+          <span class="text-5xl mb-3 animate-soft-bounce">🎁</span>
+          <h3 class="font-cursive text-4xl sm:text-5xl text-burgundy mb-2">Ready For Your Gifts?</h3>
+          <p class="font-hand text-2xl text-deepRed mb-6">
+            I packed a few little surprises just for my birthday boy...
+          </p>
+
+          <button
+            onclick="goToPage(4)"
+            class="bg-burgundy hover:bg-wine text-ivory font-bold px-7 py-3.5 rounded-full shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 transition-all flex items-center gap-2 text-base sm:text-lg"
+          >
+            <span>Continue to Your Surprise 🎁</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrapbook Navigation Controls -->
+      <div class="flex items-center justify-between mt-4 px-2">
+        <button
+          id="album-prev-btn"
+          onclick="flipAlbumPage(-1)"
+          disabled
+          class="bg-white/90 disabled:opacity-40 text-burgundy font-bold px-4 py-2 rounded-full shadow-sm border border-burgundy/20 text-sm transition-all"
+        >
+          ⬅️ Previous Page
+        </button>
+
+        <button
+          id="album-next-btn"
+          onclick="flipAlbumPage(1)"
+          class="bg-burgundy hover:bg-wine text-ivory font-bold px-5 py-2 rounded-full shadow-md text-sm transition-all"
+        >
+          Next Page ➡️
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE 4 – ACCEPT YOUR GIFT? 🎁
+       ========================================================================= -->
+  <section id="page-4" class="page-section flex-col items-center justify-center px-4 py-10 bg-polka">
+    <div class="gingham-mount"></div>
+
+    <div class="relative z-10 w-full max-w-lg bg-white/90 backdrop-blur-xs rounded-3xl p-7 sm:p-10 shadow-xl border-2 border-dustyRose/40 text-center">
+      <!-- Cute Birthday Kitten Wearing Party Hat + Balloons & Gifts SVG -->
+      <div class="mx-auto mb-3 w-48 h-44 flex items-center justify-center animate-soft-bounce">
+        <svg class="w-full h-full drop-shadow-md" viewBox="0 0 220 190" fill="none">
+          <!-- Left Balloon -->
+          <line x1="36" y1="68" x2="46" y2="125" stroke="#80182D" stroke-width="1.5"/>
+          <ellipse cx="36" cy="48" rx="16" ry="20" fill="#D88C9A"/>
+          <polygon points="36,68 32,73 40,73" fill="#D88C9A"/>
+          <!-- Right Balloon -->
+          <line x1="184" y1="64" x2="174" y2="125" stroke="#80182D" stroke-width="1.5"/>
+          <ellipse cx="184" cy="44" rx="16" ry="20" fill="#80182D"/>
+          <polygon points="184,64 180,69 188,69" fill="#80182D"/>
+
+          <!-- Party Hat -->
+          <polygon points="110,12 90,52 130,52" fill="#80182D" stroke="#D4AF37" stroke-width="2"/>
+          <circle cx="110" cy="10" r="6" fill="#D4AF37"/>
+          <path d="M97 38L123 38" stroke="#FDF8F2" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+          <!-- Kitten Ears -->
+          <polygon points="74,48 68,78 94,64" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="77,54 73,72 88,63" fill="#F4DCE0"/>
+          <polygon points="146,48 152,78 126,64" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="143,54 147,72 132,63" fill="#F4DCE0"/>
+
+          <!-- Kitten Head -->
+          <ellipse cx="110" cy="92" rx="44" ry="36" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+          <!-- Cute Eyes -->
+          <circle cx="94" cy="88" r="5" fill="#6B1325"/>
+          <circle cx="92" cy="86" r="1.8" fill="#FFFFFF"/>
+          <circle cx="126" cy="88" r="5" fill="#6B1325"/>
+          <circle cx="124" cy="86" r="1.8" fill="#FFFFFF"/>
+          <!-- Rosy Cheeks -->
+          <ellipse cx="83" cy="97" rx="6" ry="3.5" fill="#F4DCE0"/>
+          <ellipse cx="137" cy="97" rx="6" ry="3.5" fill="#F4DCE0"/>
+          <!-- Nose & Mouth -->
+          <polygon points="110,95 106,99 114,99" fill="#D88C9A"/>
+          <path d="M103 103Q106.5 107 110 102Q113.5 107 117 103" stroke="#6B1325" stroke-width="2" stroke-linecap="round"/>
+          <!-- Whiskers -->
+          <line x1="60" y1="90" x2="76" y2="92" stroke="#6B1325" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="60" y1="98" x2="76" y2="97" stroke="#6B1325" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="144" y1="92" x2="160" y2="90" stroke="#6B1325" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="144" y1="97" x2="160" y2="98" stroke="#6B1325" stroke-width="1.8" stroke-linecap="round"/>
+
+          <!-- Tiny Gift Box in Front -->
+          <rect x="86" y="128" width="48" height="40" rx="6" fill="#6B1325"/>
+          <rect x="82" y="122" width="56" height="10" rx="3" fill="#80182D"/>
+          <rect x="106" y="122" width="8" height="46" fill="#D4AF37"/>
+          <path d="M110 122C101 112 95 120 106 122M110 122C119 112 125 120 114 122" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Handwritten Heading -->
+      <h2 class="font-cursive text-4xl sm:text-5xl text-burgundy mb-2">
+        Will you accept your gifts?
+      </h2>
+      <p id="page4-tooltip" class="min-h-[28px] font-hand text-2xl text-wine font-semibold mb-5">
+        I made something special just for you... 🎁
+      </p>
+
+      <!-- YES & NO Buttons -->
+      <div class="relative flex flex-wrap items-center justify-center gap-5 min-h-[68px]">
+        <button
+          onclick="acceptGiftYes()"
+          class="bg-burgundy hover:bg-wine text-ivory font-bold text-lg px-8 py-3.5 rounded-full shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        >
+          YES ❤️
+        </button>
+
+        <button
+          id="no-dodge-btn"
+          onmouseenter="dodgeNoButton()"
+          onclick="clickNoButton()"
+          class="bg-ivory hover:bg-softBlush text-burgundy border-2 border-burgundy/40 font-bold text-lg px-8 py-3.5 rounded-full shadow-md transition-transform duration-200 cursor-pointer"
+        >
+          NO 🙈
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE 5 – PLEASE TRY AGAIN 🥺
+       ========================================================================= -->
+  <section id="page-5" class="page-section flex-col items-center justify-center px-4 py-10 bg-polka">
+    <div class="gingham-mount"></div>
+
+    <div class="relative z-10 w-full max-w-lg bg-white/95 rounded-3xl p-7 sm:p-10 shadow-xl border-2 border-burgundy/25 text-center">
+      <!-- Pleading Birthday Kitten SVG -->
+      <div class="mx-auto mb-3 w-40 h-36 flex items-center justify-center animate-soft-bounce">
+        <svg class="w-full h-full drop-shadow" viewBox="0 0 180 160" fill="none">
+          <!-- Party Hat -->
+          <polygon points="90,8 73,42 107,42" fill="#D88C9A" stroke="#6B1325" stroke-width="2"/>
+          <circle cx="90" cy="6" r="5" fill="#6B1325"/>
+          <!-- Ears -->
+          <polygon points="58,40 52,66 75,54" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="122,40 128,66 105,54" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Head -->
+          <ellipse cx="90" cy="80" rx="38" ry="32" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+          <!-- Big Puppy-Cat Eyes -->
+          <circle cx="76" cy="76" r="6.5" fill="#6B1325"/>
+          <circle cx="74" cy="74" r="2.3" fill="#FFFFFF"/>
+          <circle cx="78" cy="78" r="1.1" fill="#FFFFFF"/>
+          <circle cx="104" cy="76" r="6.5" fill="#6B1325"/>
+          <circle cx="102" cy="74" r="2.3" fill="#FFFFFF"/>
+          <circle cx="106" cy="78" r="1.1" fill="#FFFFFF"/>
+          <!-- Teardrop -->
+          <path d="M66 84C66 84 63 89 63 91C63 92.7 64.3 94 66 94C67.7 94 69 92.7 69 91C69 89 66 84 66 84Z" fill="#90E0EF"/>
+          <!-- Pouty Mouth -->
+          <path d="M84 93Q90 88 96 93" stroke="#6B1325" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Tiny Gift & Balloon -->
+          <rect x="68" y="116" width="44" height="32" rx="5" fill="#80182D"/>
+          <rect x="87" y="116" width="6" height="32" fill="#D4AF37"/>
+        </svg>
+      </div>
+
+      <h2 class="font-cursive text-5xl text-burgundy mb-3">
+        Please try again!
+      </h2>
+
+      <!-- Funny Romantic Rotating Message -->
+      <div class="bg-softBlush/50 border border-dustyRose/50 rounded-2xl p-4 sm:p-5 mb-7">
+        <p id="funny-no-message" class="font-hand text-2xl sm:text-3xl text-burgundy font-bold leading-snug">
+          "Excuse me, handsome! You don't get to say NO to my love! 🥺"
+        </p>
+      </div>
+
+      <!-- Cloud-Shaped OKAY Button -->
+      <button
+        onclick="goToPage(4)"
+        class="cloud-btn bg-burgundy hover:bg-wine text-ivory font-bold text-xl px-10 py-4 transform hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2"
+      >
+        <span>☁️ OKAY ❤️</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE 6 – YAY! CHOOSE YOUR GIFT
+       ========================================================================= -->
+  <section id="page-6" class="page-section flex-col items-center justify-center px-4 py-12 bg-polka">
+    <div class="gingham-mount"></div>
+
+    <div class="relative z-10 w-full max-w-4xl text-center">
+      <h2 class="font-cursive text-5xl sm:text-6xl text-burgundy mb-2">
+        Yay! Choose Your Gift!
+      </h2>
+      <p class="font-hand text-2xl text-wine mb-8">
+        Tap each gift to open your surprises ✨
+      </p>
+
+      <!-- Three Gift Cards Arranged Horizontally -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-7 max-w-3xl mx-auto mb-10">
+        
+        <!-- Gift 1: Love Letter Envelope -->
+        <button
+          onclick="openGiftModal(1)"
+          class="group bg-white/95 rounded-3xl p-6 shadow-lg hover:shadow-2xl border-2 border-dustyRose/40 hover:border-burgundy transition-all transform hover:-translate-y-2 flex flex-col items-center relative"
+        >
+          <span id="badge-gift-1" class="hidden absolute top-3 right-3 bg-burgundy text-ivory text-[10px] font-bold px-2 py-0.5 rounded-full">Opened ✓</span>
+          <div class="w-28 h-28 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+            <svg class="w-24 h-24 drop-shadow" viewBox="0 0 100 100" fill="none">
+              <rect x="12" y="26" width="76" height="52" rx="8" fill="#FAF3EB" stroke="#6B1D2F" stroke-width="3"/>
+              <path d="M14 28L50 56L86 28" stroke="#6B1D2F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="50" cy="54" r="10" fill="#800020"/>
+              <path d="M50 51C48.5 49.2 45.8 49.8 45.8 52C45.8 54.2 50 57.5 50 57.5C50 57.5 54.2 54.2 54.2 52C54.2 49.8 51.5 49.2 50 51Z" fill="#FDF8F2"/>
+            </svg>
+          </div>
+          <!-- Ribbon Label -->
+          <div class="bg-burgundy text-ivory font-hand text-2xl px-6 py-1.5 rounded-full shadow-md group-hover:bg-wine transition-colors">
+            💌 A Letter For You
+          </div>
+        </button>
+
+        <!-- Gift 2: Flower Bouquet -->
+        <button
+          onclick="openGiftModal(2)"
+          class="group bg-white/95 rounded-3xl p-6 shadow-lg hover:shadow-2xl border-2 border-dustyRose/40 hover:border-burgundy transition-all transform hover:-translate-y-2 flex flex-col items-center relative"
+        >
+          <span id="badge-gift-2" class="hidden absolute top-3 right-3 bg-burgundy text-ivory text-[10px] font-bold px-2 py-0.5 rounded-full">Opened ✓</span>
+          <div class="w-28 h-28 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+            <svg class="w-24 h-24 drop-shadow" viewBox="0 0 100 100" fill="none">
+              <polygon points="28,48 72,48 53,90 47,90" fill="#F4DCE0" stroke="#6B1D2F" stroke-width="2.5"/>
+              <ellipse cx="35" cy="40" rx="10" ry="5" transform="rotate(-25 35 40)" fill="#4A7C59"/>
+              <ellipse cx="65" cy="40" rx="10" ry="5" transform="rotate(25 65 40)" fill="#4A7C59"/>
+              <circle cx="38" cy="42" r="11" fill="#800020"/>
+              <circle cx="62" cy="42" r="11" fill="#9E1B32"/>
+              <circle cx="50" cy="33" r="13" fill="#B81D38"/>
+              <circle cx="50" cy="33" r="5" fill="#F4DCE0" opacity="0.5"/>
+              <circle cx="50" cy="68" r="4" fill="#D4AF37"/>
+            </svg>
+          </div>
+          <!-- Ribbon Label -->
+          <div class="bg-burgundy text-ivory font-hand text-2xl px-6 py-1.5 rounded-full shadow-md group-hover:bg-wine transition-colors">
+            💐 Flowers For My Love
+          </div>
+        </button>
+
+        <!-- Gift 3: Wrapped Birthday Present -->
+        <button
+          onclick="openGiftModal(3)"
+          class="group bg-white/95 rounded-3xl p-6 shadow-lg hover:shadow-2xl border-2 border-dustyRose/40 hover:border-burgundy transition-all transform hover:-translate-y-2 flex flex-col items-center relative"
+        >
+          <span id="badge-gift-3" class="hidden absolute top-3 right-3 bg-burgundy text-ivory text-[10px] font-bold px-2 py-0.5 rounded-full">Opened ✓</span>
+          <div class="w-28 h-28 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+            <svg class="w-24 h-24 drop-shadow" viewBox="0 0 100 100" fill="none">
+              <rect x="20" y="42" width="60" height="44" rx="6" fill="#6B1D2F"/>
+              <rect x="16" y="32" width="68" height="12" rx="4" fill="#800020"/>
+              <rect x="45" y="32" width="10" height="54" fill="#D4AF37"/>
+              <rect x="20" y="59" width="60" height="9" fill="#D4AF37"/>
+              <path d="M50 32C38 18 30 28 45 32M50 32C62 18 70 28 55 32" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <!-- Ribbon Label -->
+          <div class="bg-burgundy text-ivory font-hand text-2xl px-6 py-1.5 rounded-full shadow-md group-hover:bg-wine transition-colors">
+            🎁 A Little Box of Us
+          </div>
+        </button>
+      </div>
+
+      <!-- Continue to Final Surprise Button -->
+      <div>
+        <button
+          onclick="goToPage(7)"
+          class="bg-gradient-to-r from-burgundy to-deepRed hover:opacity-95 text-ivory font-bold px-7 py-3.5 rounded-full shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 text-base sm:text-lg"
+        >
+          <span>Next: Unlock Your Birthday Cake 🎂</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       GIFT MODALS (GIFT 1 TWO-PAGE SCRAPBOOK LETTER, GIFT 2 FLOWERS, GIFT 3 BOX)
+       ========================================================================= -->
+
+  <!-- GIFT 1 MODAL: TWO-PAGE SCRAPBOOK LOVE LETTER -->
+  <div id="modal-gift-1" class="hidden fixed inset-0 z-50 bg-burgundy/75 backdrop-blur-xs items-center justify-center p-3 sm:p-5">
+    <div class="paper-sheet relative w-full max-w-4xl max-h-[92vh] rounded-3xl border-4 border-burgundy/40 shadow-2xl flex flex-col overflow-hidden animate-pop-in">
+      <!-- Top Wax Seal Header -->
+      <div class="bg-burgundy text-ivory py-3 px-6 flex items-center justify-between shrink-0">
+        <span class="font-hand text-xl sm:text-2xl">💌 A Birthday Letter For My Papa</span>
+        <button onclick="closeGiftModal(1)" class="text-ivory/80 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <!-- Two-Page Scrapbook Body -->
+      <div class="grid grid-cols-1 md:grid-cols-12 overflow-y-auto vintage-scroll">
+        <!-- LEFT PAGE: His Photos, Birthday-Boy Badge, Quotes & Cute Character -->
+        <div class="md:col-span-5 bg-cream/90 p-5 sm:p-6 border-b md:border-b-0 md:border-r border-burgundy/15 flex flex-col items-center justify-between text-center relative">
+          <span class="absolute top-3 left-4 text-xl">✨</span>
+          <span class="absolute top-3 right-4 text-xl">💖</span>
+
+          <div>
+            <span class="inline-block bg-deepRed text-ivory text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2">
+              27th Birthday Boy 👑
+            </span>
+            <h4 class="font-cursive text-4xl text-burgundy">My Favourite Person</h4>
+          </div>
+
+          <!-- Two Mini Polaroids of Him -->
+          <div class="flex gap-3 my-4 justify-center">
+            <div onclick="triggerPhotoUpload('letterHim1')" class="bg-white p-2 pb-3 rounded-xs shadow-md border border-gray-200 transform -rotate-3 hover:rotate-0 transition-transform cursor-pointer w-28 sm:w-32">
+              <div class="aspect-square bg-softBlush/50 overflow-hidden">
+                <img id="photo-letterHim1" src="" alt="Birthday Boy 1" class="hidden w-full h-full object-cover" />
+                <div id="placeholder-letterHim1" class="w-full h-full flex flex-col items-center justify-center text-burgundy p-1">
+                  <span class="text-2xl">🥰</span>
+                  <span class="text-[10px] font-semibold">Tap to add photo</span>
+                </div>
+              </div>
+              <p class="font-hand text-base text-burgundy mt-1">My Papa 💗</p>
+            </div>
+
+            <div onclick="triggerPhotoUpload('letterHim2')" class="bg-white p-2 pb-3 rounded-xs shadow-md border border-gray-200 transform rotate-3 hover:rotate-0 transition-transform cursor-pointer w-28 sm:w-32">
+              <div class="aspect-square bg-softBlush/50 overflow-hidden">
+                <img id="photo-letterHim2" src="" alt="Birthday Boy 2" class="hidden w-full h-full object-cover" />
+                <div id="placeholder-letterHim2" class="w-full h-full flex flex-col items-center justify-center text-burgundy p-1">
+                  <span class="text-2xl">😎</span>
+                  <span class="text-[10px] font-semibold">Tap to add photo</span>
+                </div>
+              </div>
+              <p class="font-hand text-base text-burgundy mt-1">Handsome ❤️</p>
+            </div>
+          </div>
+
+          <div class="bg-white/85 rounded-2xl p-3 border border-dustyRose/40 mb-3">
+            <p class="font-hand text-xl text-deepRed leading-tight">
+              "The quiet listener & his endlessly talkative girl—my favourite love story." 😂❤️
+            </p>
+          </div>
+
+          <!-- Cute Animated Character at Bottom -->
+          <div class="animate-soft-bounce">
+            <svg class="w-20 h-20 mx-auto" viewBox="0 0 100 100" fill="none">
+              <polygon points="32,26 26,46 44,36" fill="#FFFDF9" stroke="#6B1D2F" stroke-width="2"/>
+              <polygon points="68,26 74,46 56,36" fill="#FFFDF9" stroke="#6B1D2F" stroke-width="2"/>
+              <ellipse cx="50" cy="54" rx="26" ry="22" fill="#FFFDF9" stroke="#6B1D2F" stroke-width="2"/>
+              <circle cx="41" cy="51" r="3" fill="#6B1D2F"/>
+              <circle cx="59" cy="51" r="3" fill="#6B1D2F"/>
+              <path d="M46 58Q50 62 54 58" stroke="#6B1D2F" stroke-width="2" stroke-linecap="round"/>
+              <path d="M50 74C45 68 37 70 37 76C37 82 50 90 50 90C50 90 63 82 63 76C63 70 55 68 50 74Z" fill="#800020"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- RIGHT PAGE: Full Handwritten-Style Emotional 27th Birthday Letter -->
+        <div class="md:col-span-7 p-6 sm:p-8 text-left space-y-4 text-burgundy leading-relaxed">
+          <h3 class="font-cursive text-4xl sm:text-5xl text-deepRed text-center mb-2">
+            Happy 27th Birthday, My Love! ❤️
+          </h3>
+
+          <p class="font-hand text-2xl sm:text-3xl text-burgundy font-bold">
+            To my favourite person, my Papa! 💗
+          </p>
+
+          <p class="text-base sm:text-lg font-semibold">
+            Happy Birthday, baby! ❤️
+          </p>
+
+          <p class="text-sm sm:text-base">
+            Today is extra special because it's the first time I'm celebrating your birthday as your girl. Honestly, I feel so lucky and happy to be a part of your life and to celebrate this beautiful day with you.
+          </p>
+
+          <p class="text-sm sm:text-base">
+            I don't know if I tell you enough, but you mean so much more to me than words can ever explain. You came into my life and added a beautiful light to it. You make my ordinary days brighter, my happiest moments even more special, and sometimes, just thinking about you is enough to bring a smile to my face. You have become such a special part of my life, and I'm genuinely grateful to have you.
+          </p>
+
+          <p class="text-sm sm:text-base">
+            Thank you for being my happiness, my favourite person, my comfort and my safe place. I love your smile, your little habits, your silly moments and even those tiny things about you that you probably don't realise I notice.
+          </p>
+
+          <p class="text-sm sm:text-base">
+            And of course, how can I forget our personalities? 😂❤️ You're someone who speaks very little, while I'm someone who can talk endlessly about absolutely everything! I know I sometimes talk too much, disturb you with my never-ending stories, trouble you with my silly questions and torture you with all my little dramas. 😂 Thank you for patiently listening to me, handling my craziness and tolerating all my nonsense. I know I'm not always easy to handle, but you somehow manage me in your own sweet way. Maybe you don't express everything through words, but I find love in your little actions, and those little things mean more to me than you know.
+          </p>
+
+          <p class="text-sm sm:text-base">
+            I love how we are different in our own ways. You being the silent one and me being the talkative one. You listening to my endless talks and me finding a thousand things to tell you. I hope we never lose these little things that make our relationship special.
+          </p>
+
+          <p class="text-sm sm:text-base">
+            On your birthday, I wish you endless happiness, good health, success and everything your heart wishes for. I hope this new year brings you closer to all your dreams. Never stop believing in yourself, even on the difficult days. I want to see you achieve everything you've ever wished for, grow into the person you dream of becoming and always have a reason to smile. And remember, I'll always be here cheering for you, supporting you and believing in you.
+          </p>
+
+          <p class="text-sm sm:text-base">
+            This is our first birthday together as a couple, but I hope it's just the beginning of many more birthdays, celebrations, adventures, silly fights, endless talks and beautiful memories together.
+          </p>
+
+          <p class="text-sm sm:text-base">
+            I don't know what the future holds, but I genuinely hope I get to celebrate many more birthdays with you, stand beside you through every phase of life and keep creating little memories that we'll look back on and smile about.
+          </p>
+
+          <p class="text-sm sm:text-base">
+            Keep smiling, keep shining and never stop being the wonderful person you are. And please, keep tolerating your talkative girl! 😂❤️
+          </p>
+
+          <p class="text-base sm:text-lg font-bold text-deepRed pt-1">
+            Happy 27th Birthday once again, my favourite human, my happiness and the light that makes my world brighter! ❤️
+          </p>
+
+          <p class="text-sm sm:text-base">
+            I love you more than these words could ever explain.
+          </p>
+
+          <p class="font-hand text-2xl sm:text-3xl text-burgundy font-bold pt-2 text-right">
+            Forever your girl, 💗
+          </p>
+        </div>
+      </div>
+
+      <!-- Footer Back Button -->
+      <div class="p-3.5 bg-cream border-t border-burgundy/15 text-center shrink-0">
+        <button onclick="closeGiftModal(1)" class="bg-burgundy hover:bg-wine text-ivory font-semibold px-7 py-2.5 rounded-full shadow-md transition-all">
+          ← Back to Gifts
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIFT 2 MODAL: SOME FLOWERS FOR YOU + FILMSTRIP -->
+  <div id="modal-gift-2" class="hidden fixed inset-0 z-50 bg-burgundy/70 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-polka relative w-full max-w-3xl max-h-[90vh] rounded-3xl border-4 border-burgundy/30 shadow-2xl flex flex-col overflow-hidden animate-pop-in">
+      <!-- Header -->
+      <div class="bg-burgundy text-ivory py-3 px-6 flex items-center justify-between">
+        <span class="font-hand text-xl">💐 Blooming Just For You</span>
+        <button onclick="closeGiftModal(2)" class="text-ivory/80 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="p-5 sm:p-8 overflow-y-auto vintage-scroll">
+        <h3 class="font-cursive text-4xl sm:text-5xl text-burgundy text-center mb-6">
+          Some flowers for you, my love ❤️
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <!-- Left Side: Vertical Vintage Filmstrip with 3 Photo Frames of Him -->
+          <div class="md:col-span-5 flex justify-center">
+            <div class="bg-[#2B191E] p-3 rounded-xl shadow-xl border-x-[10px] border-dashed border-ivory/80 flex flex-col gap-3 w-48">
+              <!-- Film Frame 1 -->
+              <div onclick="triggerPhotoUpload('him1')" class="relative aspect-[4/3] bg-ivory rounded-xs overflow-hidden cursor-pointer group">
+                <img id="photo-him1" src="" alt="Handsome 1" class="hidden w-full h-full object-cover" />
+                <div id="placeholder-him1" class="w-full h-full flex flex-col items-center justify-center bg-softBlush/60 text-burgundy p-1">
+                  <span class="text-2xl">😎</span>
+                  <span class="font-hand text-sm font-bold">That Smile ❤️</span>
+                </div>
+                <div class="absolute inset-0 bg-burgundy/50 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-[10px] font-bold">Tap to Upload</div>
+              </div>
+              <!-- Film Frame 2 -->
+              <div onclick="triggerPhotoUpload('him2')" class="relative aspect-[4/3] bg-ivory rounded-xs overflow-hidden cursor-pointer group">
+                <img id="photo-him2" src="" alt="Handsome 2" class="hidden w-full h-full object-cover" />
+                <div id="placeholder-him2" class="w-full h-full flex flex-col items-center justify-center bg-cream text-burgundy p-1">
+                  <span class="text-2xl">✨</span>
+                  <span class="font-hand text-sm font-bold">My Favourite</span>
+                </div>
+                <div class="absolute inset-0 bg-burgundy/50 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-[10px] font-bold">Tap to Upload</div>
+              </div>
+              <!-- Film Frame 3 -->
+              <div onclick="triggerPhotoUpload('him3')" class="relative aspect-[4/3] bg-ivory rounded-xs overflow-hidden cursor-pointer group">
+                <img id="photo-him3" src="" alt="Handsome 3" class="hidden w-full h-full object-cover" />
+                <div id="placeholder-him3" class="w-full h-full flex flex-col items-center justify-center bg-softBlush/60 text-burgundy p-1">
+                  <span class="text-2xl">🥰</span>
+                  <span class="font-hand text-sm font-bold">Birthday Boy</span>
+                </div>
+                <div class="absolute inset-0 bg-burgundy/50 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-[10px] font-bold">Tap to Upload</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center/Right: Cute Kitten Holding Lush Burgundy & Rose Flower Bouquet -->
+          <div class="md:col-span-7 flex flex-col items-center text-center bg-white/85 rounded-3xl p-5 border border-dustyRose/40 shadow-md">
+            <svg class="w-56 h-56 drop-shadow-md animate-soft-bounce" viewBox="0 0 220 220" fill="none">
+              <!-- Kitten Ears -->
+              <polygon points="74,34 66,68 94,54" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+              <polygon points="146,34 154,68 126,54" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+              <!-- Kitten Head -->
+              <ellipse cx="110" cy="76" rx="42" ry="34" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+              <!-- Happy Closed Eyes -->
+              <path d="M88 74Q94 67 100 74" stroke="#6B1325" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M120 74Q126 67 132 74" stroke="#6B1325" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Blush & Smile -->
+              <ellipse cx="83" cy="82" rx="6" ry="3.5" fill="#F4DCE0"/>
+              <ellipse cx="137" cy="82" rx="6" ry="3.5" fill="#F4DCE0"/>
+              <polygon points="110,80 106,84 114,84" fill="#D88C9A"/>
+              <path d="M104 88Q110 94 116 88" stroke="#6B1325" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Lush Bouquet Held in Paws -->
+              <polygon points="76,125 144,125 114,195 106,195" fill="#F4DCE0" stroke="#6B1325" stroke-width="2.5"/>
+              <!-- Leaves -->
+              <ellipse cx="78" cy="114" rx="14" ry="7" transform="rotate(-30 78 114)" fill="#4A7C59"/>
+              <ellipse cx="142" cy="114" rx="14" ry="7" transform="rotate(30 142 114)" fill="#4A7C59"/>
+              <!-- Roses -->
+              <circle cx="88" cy="116" r="15" fill="#80182D"/>
+              <circle cx="132" cy="116" r="15" fill="#9E1B32"/>
+              <circle cx="110" cy="105" r="17" fill="#B81D38"/>
+              <circle cx="100" cy="124" r="13" fill="#D88C9A"/>
+              <circle cx="122" cy="124" r="13" fill="#D88C9A"/>
+              <!-- Kitten Paws Holding Bouquet -->
+              <ellipse cx="82" cy="142" rx="11" ry="8" fill="#FFFDF9" stroke="#6B1325" stroke-width="2"/>
+              <ellipse cx="138" cy="142" rx="11" ry="8" fill="#FFFDF9" stroke="#6B1325" stroke-width="2"/>
+              <!-- Gold Ribbon -->
+              <circle cx="110" cy="158" r="5" fill="#D4AF37"/>
+            </svg>
+            <p class="font-hand text-2xl text-wine mt-2">
+              "If I had a flower for every time I thought of you, I could walk through my garden forever." 🌹
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-cream border-t border-burgundy/15 text-center">
+        <button onclick="closeGiftModal(2)" class="bg-burgundy hover:bg-wine text-ivory font-semibold px-7 py-2.5 rounded-full shadow-md transition-all">
+          ← Back to Gifts
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIFT 3 MODAL: MEMORY GIFT BOX -->
+  <div id="modal-gift-3" class="hidden fixed inset-0 z-50 bg-burgundy/70 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-polka relative w-full max-w-3xl max-h-[90vh] rounded-3xl border-4 border-burgundy/30 shadow-2xl flex flex-col overflow-hidden animate-pop-in">
+      <div class="bg-burgundy text-ivory py-3 px-6 flex items-center justify-between">
+        <span class="font-hand text-xl">🎁 Our Treasured Memories</span>
+        <button onclick="closeGiftModal(3)" class="text-ivory/80 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="p-6 sm:p-8 overflow-y-auto vintage-scroll text-center">
+        <!-- Stage 1: Closed Wrapped Burgundy Gift Box -->
+        <div id="gift3-closed-stage" class="py-8 flex flex-col items-center">
+          <p class="font-hand text-3xl text-burgundy mb-6">Tap the gift box to unwrap our memories! ✨</p>
+          <button onclick="unwrapGift3Box()" class="relative group focus:outline-none cursor-pointer">
+            <svg class="w-48 h-48 drop-shadow-xl group-hover:scale-105 transition-transform" viewBox="0 0 180 180" fill="none">
+              <!-- Box Base -->
+              <rect x="34" y="76" width="112" height="82" rx="10" fill="#6B1325"/>
+              <rect x="82" y="76" width="16" height="82" fill="#D4AF37"/>
+              <!-- Box Lid -->
+              <g id="gift3-lid">
+                <rect x="26" y="54" width="128" height="24" rx="6" fill="#80182D" stroke="#D4AF37" stroke-width="2"/>
+                <rect x="82" y="54" width="16" height="24" fill="#D4AF37"/>
+                <path d="M90 54C68 30 54 48 82 54M90 54C112 30 126 48 98 54" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <span class="mt-3 inline-block bg-burgundy text-ivory text-sm font-bold px-5 py-2 rounded-full shadow-md animate-bounce">
+              Tap to Open 🎁
+            </span>
+          </button>
+        </div>
+
+        <!-- Stage 2: Revealed Polaroid Gallery -->
+        <div id="gift3-opened-stage" class="hidden animate-pop-in">
+          <h3 class="font-cursive text-4xl sm:text-5xl text-burgundy mb-2">
+            Our Favourite Moments Together ❤️
+          </h3>
+          <p class="font-hand text-xl text-wine mb-6">(Tap any Polaroid to add your own photo!)</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <!-- Memory Card 1 -->
+            <div class="bg-white p-3 pb-4 rounded-md shadow-lg border border-gray-200 transform -rotate-2 hover:rotate-0 transition-transform">
+              <div onclick="triggerPhotoUpload('mem1')" class="relative aspect-square bg-softBlush/40 overflow-hidden cursor-pointer group">
+                <img id="photo-mem1" src="" alt="Memory 1" class="hidden w-full h-full object-cover" />
+                <div id="placeholder-mem1" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-softBlush to-cream text-burgundy p-2">
+                  <span class="text-4xl mb-1">☕</span>
+                  <span class="text-xs font-semibold">Tap to add photo</span>
+                </div>
+              </div>
+              <p class="font-hand text-xl text-burgundy mt-2.5">Our cosy dates together 💕</p>
+            </div>
+
+            <!-- Memory Card 2 -->
+            <div class="bg-white p-3 pb-4 rounded-md shadow-lg border border-gray-200 transform rotate-1 hover:rotate-0 transition-transform">
+              <div onclick="triggerPhotoUpload('mem2')" class="relative aspect-square bg-softBlush/40 overflow-hidden cursor-pointer group">
+                <img id="photo-mem2" src="" alt="Memory 2" class="hidden w-full h-full object-cover" />
+                <div id="placeholder-mem2" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-cream to-softBlush text-burgundy p-2">
+                  <span class="text-4xl mb-1">🌅</span>
+                  <span class="text-xs font-semibold">Tap to add photo</span>
+                </div>
+              </div>
+              <p class="font-hand text-xl text-burgundy mt-2.5">Laughing till our stomachs hurt 😂</p>
+            </div>
+
+            <!-- Memory Card 3 -->
+            <div class="bg-white p-3 pb-4 rounded-md shadow-lg border border-gray-200 transform -rotate-1 hover:rotate-0 transition-transform">
+              <div onclick="triggerPhotoUpload('mem3')" class="relative aspect-square bg-softBlush/40 overflow-hidden cursor-pointer group">
+                <img id="photo-mem3" src="" alt="Memory 3" class="hidden w-full h-full object-cover" />
+                <div id="placeholder-mem3" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-softBlush to-cream text-burgundy p-2">
+                  <span class="text-4xl mb-1">💑</span>
+                  <span class="text-xs font-semibold">Tap to add photo</span>
+                </div>
+              </div>
+              <p class="font-hand text-xl text-burgundy mt-2.5">Every second with you ✨</p>
+            </div>
+          </div>
+
+          <!-- Special Final Message Inside Gift 3 -->
+          <div class="mt-6 bg-white/95 border-2 border-dustyRose/50 rounded-2xl p-4 sm:p-5 max-w-xl mx-auto shadow-md">
+            <p class="font-hand text-2xl sm:text-3xl text-burgundy leading-snug">
+              "Of all the gifts I could ever give you, I wish I could give you the ability to see yourself through my eyes. Maybe then you'd understand how special you are to me. ❤️"
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-cream border-t border-burgundy/15 text-center">
+        <button onclick="closeGiftModal(3)" class="bg-burgundy hover:bg-wine text-ivory font-semibold px-7 py-2.5 rounded-full shadow-md transition-all">
+          ← Back to Gifts
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PAGE 7 – COLLECT 20 HEARTS TO UNLOCK THE CAKE ❤️
+       ========================================================================= -->
+  <section id="page-7" class="page-section flex-col items-center justify-center px-4 py-10 bg-gradient-to-br from-[#3B0814] via-[#4A0E1C] to-[#800020] text-ivory">
+    <div class="relative z-10 w-full max-w-xl bg-ivory/95 text-burgundy rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-warmGold/40 text-center">
+      <h2 class="font-cursive text-4xl sm:text-5xl text-burgundy mb-1">
+        Collect 20 hearts to unlock a secret ❤️
+      </h2>
+      <p class="font-hand text-2xl text-deepRed mb-4">
+        Tap the floating hearts hidden among the cute treats!
+      </p>
+
+      <!-- Progress Bar & Counter -->
+      <div class="max-w-sm mx-auto mb-4">
+        <div class="flex justify-between text-sm font-bold text-burgundy mb-1">
+          <span>Love Meter</span>
+          <span id="heart-counter-text">0 / 20 hearts</span>
+        </div>
+        <div class="w-full h-4 bg-softBlush rounded-full overflow-hidden p-0.5 border border-burgundy/20">
+          <div id="heart-progress-bar" class="h-full bg-gradient-to-r from-dustyRose via-deepRed to-burgundy rounded-full transition-all duration-200" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Heart Arena (With Ambient Strawberries, Bows, Flowers & Sparkles) -->
+      <div id="heart-game-arena" class="relative w-full h-64 sm:h-72 bg-cream rounded-2xl border-2 border-dashed border-burgundy/30 overflow-hidden select-none shadow-inner">
+        <!-- Hearts & ambient treats are spawned dynamically here via JS -->
+      </div>
+
+      <!-- Unlocked Secret Message & Button -->
+      <div id="heart-game-complete" class="hidden mt-5 animate-pop-in space-y-2">
+        <p class="font-hand text-3xl text-deepRed font-bold">
+          Yayyy! You unlocked your birthday cake! 🎂
+        </p>
+        <p class="font-hand text-2xl text-burgundy font-semibold bg-softBlush/45 py-2 px-4 rounded-2xl">
+          "You collected 20 hearts, but you already have mine forever. ❤️"
+        </p>
+        <div class="pt-2">
+          <button
+            onclick="goToPage(8)"
+            class="bg-burgundy hover:bg-wine text-ivory font-bold text-lg px-8 py-3.5 rounded-full shadow-xl hover:scale-105 transition-all inline-flex items-center gap-2"
+          >
+            <span>Reveal My Birthday Cake 🎂</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE 8 – BLOW OUT THE CANDLES!!!
+       ========================================================================= -->
+  <section id="page-8" class="page-section flex-col items-center justify-center px-4 py-10 bg-polka">
+    <div class="gingham-mount"></div>
+
+    <div class="relative z-10 w-full max-w-lg bg-white/95 rounded-3xl p-6 sm:p-9 shadow-2xl border-2 border-dustyRose/40 text-center">
+      <!-- Sparkles -->
+      <div class="flex justify-center gap-6 text-warmGold text-xl mb-1">
+        <span class="sparkle-anim">✦</span>
+        <span class="sparkle-anim" style="animation-delay: 0.5s;">★</span>
+        <span class="sparkle-anim" style="animation-delay: 1s;">✦</span>
+      </div>
+
+      <h2 class="font-cursive text-4xl sm:text-6xl text-burgundy mb-2">
+        Blow out the Candles!!!
+      </h2>
+
+      <!-- Dynamic Instruction Banner -->
+      <p id="cake-instruction" class="font-hand text-2xl sm:text-3xl text-deepRed font-bold min-h-[36px] mb-1">
+        Click on the cake
+      </p>
+
+      <!-- 5-Second Wish Countdown Display -->
+      <div id="wish-countdown-badge" class="hidden my-2">
+        <span id="wish-countdown-number" class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-burgundy text-ivory font-serif text-3xl font-bold shadow-lg animate-bounce">
+          5
+        </span>
+      </div>
+
+      <!-- Detailed Cream & Chocolate Birthday Cake SVG with 5 Candles -->
+      <div id="interactive-cake-wrapper" onclick="handleCakeClick()" class="relative mx-auto w-72 sm:w-80 cursor-pointer select-none group my-2">
+        <svg class="w-full h-auto drop-shadow-xl" viewBox="0 0 320 280" fill="none">
+          <!-- Cake Stand -->
+          <ellipse cx="160" cy="252" rx="115" ry="14" fill="#EADBC8" stroke="#D4AF37" stroke-width="2"/>
+          <rect x="142" y="232" width="36" height="20" fill="#DFCBB2"/>
+          <ellipse cx="160" cy="232" rx="125" ry="16" fill="#FFFDF9" stroke="#D4AF37" stroke-width="2.5"/>
+
+          <!-- Bottom Cream Cake Tier -->
+          <rect x="58" y="168" width="204" height="62" rx="14" fill="#FAF0E1" stroke="#6B1325" stroke-width="2.5"/>
+          <!-- Bottom Tier Chocolate Drip -->
+          <path d="M58 176C58 168 68 168 78 168H242C252 168 262 168 262 176V188C255 196 248 184 240 192C232 200 225 182 216 190C207 198 198 182 188 194C178 206 168 182 160 190C152 198 142 182 132 192C122 202 112 182 102 190C92 198 82 182 72 192C64 198 58 188 58 188V176Z" fill="#4E1A18"/>
+
+          <!-- Top Cream Cake Tier -->
+          <rect x="84" y="114" width="152" height="54" rx="12" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+          <!-- Top Tier Chocolate Drip -->
+          <path d="M84 122C84 114 94 114 104 114H216C226 114 236 114 236 122V132C229 140 222 128 214 136C206 144 198 126 188 135C178 144 168 128 160 136C152 144 142 126 132 135C122 144 112 128 102 136C94 142 84 132 84 132V122Z" fill="#5C201D"/>
+
+          <!-- Decorative Berries & Cream Swirls -->
+          <circle cx="102" cy="112" r="6" fill="#9E1B32"/>
+          <circle cx="131" cy="112" r="6" fill="#D88C9A"/>
+          <circle cx="160" cy="112" r="6" fill="#9E1B32"/>
+          <circle cx="189" cy="112" r="6" fill="#D88C9A"/>
+          <circle cx="218" cy="112" r="6" fill="#9E1B32"/>
+
+          <!-- 5 Colorful Birthday Candles -->
+          <!-- Candle 1 -->
+          <g id="candle-0">
+            <rect x="104" y="76" width="10" height="36" rx="3" fill="#D88C9A" stroke="#6B1325" stroke-width="1.5"/>
+            <line x1="109" y1="70" x2="109" y2="76" stroke="#3D2314" stroke-width="2"/>
+            <path class="candle-flame" d="M109 50C109 50 116 60 116 65C116 68.8 112.8 71 109 71C105.2 71 102 68.8 102 65C102 60 109 50 109 50Z" fill="#FF9F1C"/>
+            <circle class="candle-flame" cx="109" cy="65" r="3" fill="#FFF3B0"/>
+            <path class="candle-smoke hidden" d="M109 68C105 62 113 56 109 50" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Candle 2 -->
+          <g id="candle-1">
+            <rect x="130" y="72" width="10" height="40" rx="3" fill="#D4AF37" stroke="#6B1325" stroke-width="1.5"/>
+            <line x1="135" y1="66" x2="135" y2="72" stroke="#3D2314" stroke-width="2"/>
+            <path class="candle-flame" d="M135 46C135 46 142 56 142 61C142 64.8 138.8 67 135 67C131.2 67 128 64.8 128 61C128 56 135 46 135 46Z" fill="#FF9F1C"/>
+            <circle class="candle-flame" cx="135" cy="61" r="3" fill="#FFF3B0"/>
+            <path class="candle-smoke hidden" d="M135 64C131 58 139 52 135 46" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Candle 3 (Center Tallest) -->
+          <g id="candle-2">
+            <rect x="155" y="68" width="10" height="44" rx="3" fill="#80182D" stroke="#6B1325" stroke-width="1.5"/>
+            <line x1="160" y1="62" x2="160" y2="68" stroke="#3D2314" stroke-width="2"/>
+            <path class="candle-flame" d="M160 42C160 42 167 52 167 57C167 60.8 163.8 63 160 63C156.2 63 153 60.8 153 57C153 52 160 42 160 42Z" fill="#FF9F1C"/>
+            <circle class="candle-flame" cx="160" cy="57" r="3" fill="#FFF3B0"/>
+            <path class="candle-smoke hidden" d="M160 60C156 54 164 48 160 42" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Candle 4 -->
+          <g id="candle-3">
+            <rect x="180" y="72" width="10" height="40" rx="3" fill="#D4AF37" stroke="#6B1325" stroke-width="1.5"/>
+            <line x1="185" y1="66" x2="185" y2="72" stroke="#3D2314" stroke-width="2"/>
+            <path class="candle-flame" d="M185 46C185 46 192 56 192 61C192 64.8 188.8 67 185 67C181.2 67 178 64.8 178 61C178 56 185 46 185 46Z" fill="#FF9F1C"/>
+            <circle class="candle-flame" cx="185" cy="61" r="3" fill="#FFF3B0"/>
+            <path class="candle-smoke hidden" d="M185 64C181 58 189 52 185 46" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Candle 5 -->
+          <g id="candle-4">
+            <rect x="206" y="76" width="10" height="36" rx="3" fill="#D88C9A" stroke="#6B1325" stroke-width="1.5"/>
+            <line x1="211" y1="70" x2="211" y2="76" stroke="#3D2314" stroke-width="2"/>
+            <path class="candle-flame" d="M211 50C211 50 218 60 218 65C218 68.8 214.8 71 211 71C207.2 71 204 68.8 204 65C204 60 211 50 211 50Z" fill="#FF9F1C"/>
+            <circle class="candle-flame" cx="211" cy="65" r="3" fill="#FFF3B0"/>
+            <path class="candle-smoke hidden" d="M211 68C207 62 215 56 211 50" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Action Buttons for Cake Step (Click or Microphone Blow) -->
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-3">
+        <button
+          id="cake-action-btn"
+          onclick="handleCakeClick()"
+          class="bg-burgundy hover:bg-wine text-ivory font-bold text-lg px-8 py-3 rounded-full shadow-lg hover:scale-105 transition-all"
+        >
+          Click on the cake 🎂
+        </button>
+
+        <button
+          id="mic-blow-btn"
+          onclick="enableMicrophoneBlow()"
+          class="hidden bg-dustyRose/35 hover:bg-dustyRose/55 text-burgundy border border-burgundy/30 font-bold text-sm px-5 py-3 rounded-full shadow-sm transition-all"
+        >
+          🎤 Blow with Mic
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PAGE 9 – YAY!! HAPPY BIRTHDAYYYY 🎉 (FINAL CELEBRATION SCREEN)
+       ========================================================================= -->
+  <section id="page-9" class="page-section flex-col items-center justify-center px-4 py-10 bg-polka overflow-hidden">
+    <!-- Top Hanging Bunting Banner SVG -->
+    <div class="fixed top-0 left-0 right-0 z-10 pointer-events-none">
+      <svg class="w-full h-16 sm:h-24" viewBox="0 0 800 90" preserveAspectRatio="none" fill="none">
+        <path d="M0 10 Q200 45 400 10 Q600 45 800 10" stroke="#6B1325" stroke-width="3" fill="none"/>
+        <polygon points="40,16 75,22 52,55" fill="#80182D"/>
+        <polygon points="110,25 145,27 125,62" fill="#D88C9A"/>
+        <polygon points="185,27 220,24 202,60" fill="#D4AF37"/>
+        <polygon points="260,22 295,16 280,52" fill="#6B1325"/>
+        <polygon points="505,16 540,22 520,52" fill="#6B1325"/>
+        <polygon points="580,24 615,27 598,60" fill="#D4AF37"/>
+        <polygon points="655,27 690,25 675,62" fill="#D88C9A"/>
+        <polygon points="725,22 760,16 748,55" fill="#80182D"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 w-full max-w-3xl text-center mt-8">
+      <!-- Bouncing Celebration Heading -->
+      <h1 class="font-cursive text-5xl sm:text-7xl text-burgundy mb-2 animate-bounce drop-shadow-sm">
+        Yay!! Happy Birthdayyyy 🎉
+      </h1>
+      <p class="font-hand text-2xl sm:text-3xl text-wine mb-6">
+        May every single wish you made today come true, my love! ❤️
+      </p>
+
+      <!-- Centerpiece: Party Bunny (Left) + Extinguished Smoking Cake (Center) + Party Kitten (Right) -->
+      <div class="flex items-end justify-center gap-2 sm:gap-6 my-4">
+        
+        <!-- Left Party Bunny Wearing Birthday Hat -->
+        <div class="w-24 sm:w-36 animate-pop-in" style="animation-delay: 0.15s;">
+          <svg class="w-full h-auto drop-shadow-lg animate-soft-bounce" viewBox="0 0 140 180" fill="none">
+            <!-- Party Hat -->
+            <polygon points="70,16 56,48 84,48" fill="#D4AF37" stroke="#6B1325" stroke-width="2"/>
+            <circle cx="70" cy="14" r="5" fill="#80182D"/>
+            <!-- Bunny Ears -->
+            <ellipse cx="52" cy="48" rx="9" ry="26" transform="rotate(-15 52 48)" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+            <ellipse cx="52" cy="48" rx="4" ry="18" transform="rotate(-15 52 48)" fill="#F4DCE0"/>
+            <ellipse cx="88" cy="48" rx="9" ry="26" transform="rotate(15 88 48)" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+            <ellipse cx="88" cy="48" rx="4" ry="18" transform="rotate(15 88 48)" fill="#F4DCE0"/>
+            <!-- Bunny Head -->
+            <ellipse cx="70" cy="92" rx="34" ry="30" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+            <!-- Eyes & Blush -->
+            <circle cx="58" cy="88" r="4" fill="#6B1325"/>
+            <circle cx="82" cy="88" r="4" fill="#6B1325"/>
+            <ellipse cx="50" cy="95" rx="5" ry="3" fill="#F4DCE0"/>
+            <ellipse cx="90" cy="95" rx="5" ry="3" fill="#F4DCE0"/>
+            <circle cx="70" cy="94" r="3" fill="#D88C9A"/>
+            <path d="M64 100Q70 106 76 100" stroke="#6B1325" stroke-width="2" stroke-linecap="round"/>
+            <!-- Bunny Body & Raised Cheering Paws -->
+            <ellipse cx="70" cy="142" rx="28" ry="26" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+            <ellipse cx="38" cy="122" rx="8" ry="14" transform="rotate(-35 38 122)" fill="#FFFDF9" stroke="#6B1325" stroke-width="2"/>
+            <ellipse cx="102" cy="122" rx="8" ry="14" transform="rotate(35 102 122)" fill="#FFFDF9" stroke="#6B1325" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <!-- Center Cake with Extinguished Candles & Rising Smoke -->
+        <div class="w-44 sm:w-64">
+          <svg class="w-full h-auto drop-shadow-xl" viewBox="0 0 260 230" fill="none">
+            <ellipse cx="130" cy="206" rx="100" ry="12" fill="#EADBC8" stroke="#D4AF37" stroke-width="2"/>
+            <rect x="44" y="138" width="172" height="56" rx="12" fill="#FAF0E1" stroke="#6B1325" stroke-width="2.5"/>
+            <path d="M44 146C44 138 54 138 64 138H196C206 138 216 138 216 146V156C208 164 200 152 192 160C184 168 176 150 166 158C156 166 146 150 136 160C126 170 116 150 106 158C96 166 86 150 76 158C66 166 56 150 44 156V146Z" fill="#4E1A18"/>
+            <rect x="68" y="92" width="124" height="46" rx="10" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+            <path d="M68 100C68 92 78 92 88 92H172C182 92 192 92 192 100V108C184 116 176 104 168 112C160 120 152 104 142 112C132 120 122 104 112 112C102 120 92 104 82 112C74 118 68 108 68 108V100Z" fill="#5C201D"/>
+            <!-- Extinguished Candles + Smoke Wisps -->
+            <rect x="94" y="60" width="8" height="32" rx="2" fill="#D88C9A" stroke="#6B1325" stroke-width="1.5"/>
+            <path class="candle-smoke" d="M98 56C94 48 102 40 98 32" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/>
+
+            <rect x="126" y="54" width="8" height="38" rx="2" fill="#80182D" stroke="#6B1325" stroke-width="1.5"/>
+            <path class="candle-smoke" style="animation-delay: 0.4s;" d="M130 50C126 42 134 34 130 26" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/>
+
+            <rect x="158" y="60" width="8" height="32" rx="2" fill="#D4AF37" stroke="#6B1325" stroke-width="1.5"/>
+            <path class="candle-smoke" style="animation-delay: 0.8s;" d="M162 56C158 48 166 40 162 32" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Right Party Kitten Wearing Birthday Hat -->
+        <div class="w-24 sm:w-36 animate-pop-in" style="animation-delay: 0.3s;">
+          <svg class="w-full h-auto drop-shadow-lg animate-soft-bounce" style="animation-delay: 0.4s;" viewBox="0 0 140 180" fill="none">
+            <!-- Party Hat -->
+            <polygon points="70,14 54,48 86,48" fill="#80182D" stroke="#D4AF37" stroke-width="2"/>
+            <circle cx="70" cy="12" r="5" fill="#D4AF37"/>
+            <!-- Kitten Ears -->
+            <polygon points="44,44 38,70 60,58" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+            <polygon points="96,44 102,70 80,58" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+            <!-- Kitten Head -->
+            <ellipse cx="70" cy="88" rx="35" ry="30" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+            <!-- Happy Eyes -->
+            <path d="M53 86Q58 80 63 86" stroke="#6B1325" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M77 86Q82 80 87 86" stroke="#6B1325" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="48" cy="93" rx="5" ry="3" fill="#F4DCE0"/>
+            <ellipse cx="92" cy="93" rx="5" ry="3" fill="#F4DCE0"/>
+            <polygon points="70,92 67,95 73,95" fill="#D88C9A"/>
+            <path d="M64 99Q70 105 76 99" stroke="#6B1325" stroke-width="2" stroke-linecap="round"/>
+            <!-- Kitten Body & Cheering Paws -->
+            <ellipse cx="70" cy="142" rx="28" ry="26" fill="#FFFDF9" stroke="#6B1325" stroke-width="2.5"/>
+            <ellipse cx="38" cy="122" rx="8" ry="14" transform="rotate(-35 38 122)" fill="#FFFDF9" stroke="#6B1325" stroke-width="2"/>
+            <ellipse cx="102" cy="122" rx="8" ry="14" transform="rotate(35 102 122)" fill="#FFFDF9" stroke="#6B1325" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Sweet Final Long-Distance Card & Replay Button -->
+      <div class="bg-white/95 backdrop-blur-xs rounded-3xl p-5 sm:p-6 max-w-lg mx-auto shadow-xl border border-dustyRose/50 mt-4">
+        <p class="font-hand text-2xl sm:text-3xl text-burgundy font-bold leading-snug mb-4">
+          "Even though you're travelling with your family today and we're miles apart, every heartbeat of mine is celebrating you, my Papa. Happy 27th Birthday! ❤️"
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button
+            onclick="triggerCelebrationBurst(); playBirthdayMelody();"
+            class="bg-dustyRose/30 hover:bg-dustyRose/50 text-burgundy font-bold px-5 py-2.5 rounded-full text-sm transition-all"
+          >
+            More Confetti! 🎊
+          </button>
+          <button
+            onclick="replaySurprise()"
+            class="bg-burgundy hover:bg-wine text-ivory font-bold px-6 py-2.5 rounded-full shadow-md text-sm transition-all"
+          >
+            Replay Surprise 🔄
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       CUSTOMIZE DRAWER / MODAL (SECRET CODE, AGE & REAL PHOTO UPLOADS)
+       ========================================================================= -->
+  <div id="customize-modal" class="hidden fixed inset-0 z-50 bg-burgundy/70 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-ivory w-full max-w-lg max-h-[90vh] rounded-3xl border-4 border-burgundy shadow-2xl flex flex-col overflow-hidden animate-pop-in">
+      <div class="bg-burgundy text-ivory py-3.5 px-6 flex items-center justify-between">
+        <h3 class="font-bold text-lg">⚙️ Customize Birthday Surprise</h3>
+        <button onclick="closeCustomizeModal()" class="text-ivory/80 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto vintage-scroll space-y-5 text-left">
+        <p class="text-xs text-burgundy/80 bg-softBlush/50 p-3 rounded-xl">
+          Personalize this surprise before sharing! Changes are saved automatically in your browser.
+        </p>
+
+        <!-- Secret Code & Age -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-burgundy mb-1">4-Digit Secret Code</label>
+            <input
+              id="custom-code-input"
+              type="text"
+              maxlength="4"
+              value="1224"
+              placeholder="e.g. 1224"
+              class="w-full px-3.5 py-2 rounded-xl border-2 border-burgundy/30 bg-white font-bold text-burgundy focus:border-burgundy focus:outline-none"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-burgundy mb-1">His Birthday Age</label>
+            <input
+              id="custom-age-input"
+              type="text"
+              maxlength="3"
+              value="27"
+              placeholder="e.g. 27"
+              class="w-full px-3.5 py-2 rounded-xl border-2 border-burgundy/30 bg-white font-bold text-burgundy focus:border-burgundy focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Photo Uploads Section -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-burgundy mb-2">Upload Your Real Photos (Optional)</label>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <button onclick="triggerPhotoUpload('coupleMain')" class="p-2.5 bg-white border border-burgundy/25 rounded-xl hover:bg-softBlush/40 font-semibold text-burgundy text-left flex items-center justify-between">
+              <span>📖 Album Page 1 Photo</span>
+              <span>📷</span>
+            </button>
+            <button onclick="triggerPhotoUpload('album2')" class="p-2.5 bg-white border border-burgundy/25 rounded-xl hover:bg-softBlush/40 font-semibold text-burgundy text-left flex items-center justify-between">
+              <span>📖 Album Page 2 Photo</span>
+              <span>📷</span>
+            </button>
+            <button onclick="triggerPhotoUpload('album3')" class="p-2.5 bg-white border border-burgundy/25 rounded-xl hover:bg-softBlush/40 font-semibold text-burgundy text-left flex items-center justify-between">
+              <span>📖 Album Page 3 Photo</span>
+              <span>📷</span>
+            </button>
+            <button onclick="triggerPhotoUpload('letterHim1')" class="p-2.5 bg-white border border-burgundy/25 rounded-xl hover:bg-softBlush/40 font-semibold text-burgundy text-left flex items-center justify-between">
+              <span>💌 Letter Photo 1</span>
+              <span>📷</span>
+            </button>
+            <button onclick="triggerPhotoUpload('letterHim2')" class="p-2.5 bg-white border border-burgundy/25 rounded-xl hover:bg-softBlush/40 font-semibold text-burgundy text-left flex items-center justify-between">
+              <span>💌 Letter Photo 2</span>
+              <span>📷</span>
+            </button>
+            <button onclick="triggerPhotoUpload('him1')" class="p-2.5 bg-white border border-burgundy/25 rounded-xl hover:bg-softBlush/40 font-semibold text-burgundy text-left flex items-center justify-between">
+              <span>🎞️ Filmstrip Photo 1</span>
+              <span>📷</span>
+            </button>
+            <button onclick="triggerPhotoUpload('him2')" class="p-2.5 bg-white border border-burgundy/25 rounded-xl hover:bg-softBlush/40 font-semibold text-burgundy text-left flex items-center justify-between">
+              <span>🎞️ Filmstrip Photo 2</span>
+              <span>📷</span>
+            </button>
+            <button onclick="triggerPhotoUpload('him3')" class="p-2.5 bg-white border border-burgundy/25 rounded-xl hover:bg-softBlush/40 font-semibold text-burgundy text-left flex items-center justify-between">
+              <span>🎞️ Filmstrip Photo 3</span>
+              <span>📷</span>
+            </button>
+            <button onclick="triggerPhotoUpload('mem1')" class="p-2.5 bg-white border border-burgundy/25 rounded-xl hover:bg-softBlush/40 font-semibold text-burgundy text-left flex items-center justify-between">
+              <span>🎁 Gift Box Photo 1</span>
+              <span>📷</span>
+            </button>
+            <button onclick="triggerPhotoUpload('mem2')" class="p-2.5 bg-white border border-burgundy/25 rounded-xl hover:bg-softBlush/40 font-semibold text-burgundy text-left flex items-center justify-between">
+              <span>🎁 Gift Box Photo 2</span>
+              <span>📷</span>
+            </button>
+            <button onclick="triggerPhotoUpload('mem3')" class="p-2.5 bg-white border border-burgundy/25 rounded-xl hover:bg-softBlush/40 font-semibold text-burgundy text-left flex items-center justify-between">
+              <span>🎁 Gift Box Photo 3</span>
+              <span>📷</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-cream border-t border-burgundy/15 flex justify-end gap-3">
+        <button onclick="saveCustomizations()" class="bg-burgundy hover:bg-wine text-ivory font-bold px-6 py-2.5 rounded-full shadow-md transition-all">
+          Save & Apply ❤️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Shared File Input for Photo Uploads -->
+  <input type="file" id="shared-photo-input" accept="image/*" class="hidden" />
+
+  <!-- =========================================================================
+       JAVASCRIPT: STATE, NAVIGATION, WEB AUDIO MUSIC BOX, CONFETTI & GAMES
+       ========================================================================= -->
+  <script>
+    /* -------------------------------------------------------------------------
+       1. APPLICATION STATE & INITIALIZATION
+       ------------------------------------------------------------------------- */
+    const state = {
+      secretCode: '1224',
+      age: '27',
+      currentPage: 1,
+      albumSpread: 1,
+      noClickCount: 0,
+      funnyMessages: [
+        '"Excuse me, handsome! You don\'t get to say NO to my love! 🥺"',
+        '"Wrong answer, baby! Your birthday surprise is waiting for you! 😂❤️"',
+        '"Nice try! But you\'re stuck with me forever! 💗"'
+      ],
+      heartsCollected: 0,
+      heartGameInterval: null,
+      cakeStep: 0, // 0 = initial, 1 = countdown active, 2 = ready to blow, 3 = blown out
+      countdownTimer: null,
+      micStream: null,
+      musicEnabled: false,
+      audioCtx: null,
+      musicLoopTimer: null,
+      activeUploadTarget: null
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      mountGinghamCorners();
+      spawnAmbientHearts();
+      setupSecretCodeInputs();
+      loadSavedSettings();
+      loadSavedPhotos();
+      resizeConfettiCanvas();
+      window.addEventListener('resize', resizeConfettiCanvas);
+    });
+
+    /* Mount reusable gingham corners into polka pages */
+    function mountGinghamCorners() {
+      const template = document.getElementById('gingham-corners-template');
+      document.querySelectorAll('.gingham-mount').forEach((mount) => {
+        mount.appendChild(template.content.cloneNode(true));
+      });
+    }
+
+    /* Spawn gentle background floating hearts */
+    function spawnAmbientHearts() {
+      const container = document.getElementById('ambient-hearts-layer');
+      const symbols = ['♥', '♡', '✦'];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('span');
+        el.className = 'ambient-heart text-dustyRose/45';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.fontSize = `${14 + Math.random() * 14}px`;
+        el.style.animationDuration = `${9 + Math.random() * 10}s`;
+        el.style.animationDelay = `${Math.random() * 8}s`;
+        container.appendChild(el);
+      }
+    }
+
+    /* Navigate smoothly between the 9 pages */
+    function goToPage(pageNumber) {
+      document.querySelectorAll('.page-section').forEach((sec) => {
+        sec.classList.remove('active');
+      });
+      const target = document.getElementById(`page-${pageNumber}`);
+      if (target) {
+        target.classList.add('active');
+        state.currentPage = pageNumber;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Page-specific lifecycle hooks
+      if (pageNumber === 7) {
+        startHeartCollectionGame();
+      } else {
+        stopHeartCollectionGame();
+      }
+
+      if (pageNumber === 9) {
+        triggerCelebrationBurst();
+        playBirthdayMelody();
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       2. WEB AUDIO API MUSIC BOX & SOUND EFFECTS (NO EXTERNAL MP3s NEEDED)
+       ------------------------------------------------------------------------- */
+    function initAudioContext() {
+      if (!state.audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          state.audioCtx = new AudioContext();
+        }
+      }
+      if (state.audioCtx && state.audioCtx.state === 'suspended') {
+        state.audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration = 0.25, type = 'sine', volume = 0.06) {
+      if (!state.musicEnabled) return;
+      try {
+        initAudioContext();
+        if (!state.audioCtx) return;
+        const osc = state.audioCtx.createOscillator();
+        const gain = state.audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, state.audioCtx.currentTime);
+        gain.gain.setValueAtTime(volume, state.audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, state.audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(state.audioCtx.destination);
+        osc.start();
+        osc.stop(state.audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playPopSound() {
+      playTone(620, 0.12, 'sine', 0.05);
+    }
+
+    function playBirthdayMelody() {
+      if (!state.musicEnabled) return;
+      // Happy Birthday notes in C major
+      const notes = [
+        [261.63, 0.3], [261.63, 0.3], [293.66, 0.6], [261.63, 0.6], [349.23, 0.6], [329.63, 1.0],
+        [261.63, 0.3], [261.63, 0.3], [293.66, 0.6], [261.63, 0.6], [392.00, 0.6], [349.23, 1.0],
+        [261.63, 0.3], [261.63, 0.3], [523.25, 0.6], [440.00, 0.6], [349.23, 0.6], [329.63, 0.6], [293.66, 1.0],
+        [466.16, 0.3], [466.16, 0.3], [440.00, 0.6], [349.23, 0.6], [392.00, 0.6], [349.23, 1.1]
+      ];
+      let delay = 0;
+      notes.forEach(([freq, dur]) => {
+        setTimeout(() => playTone(freq, dur * 0.9, 'triangle', 0.05), delay * 1000);
+        delay += dur * 0.72;
+      });
+    }
+
+    function toggleMusicBox() {
+      state.musicEnabled = !state.musicEnabled;
+      const icon = document.getElementById('music-icon');
+      const label = document.getElementById('music-label');
+      if (state.musicEnabled) {
+        initAudioContext();
+        icon.textContent = '🎵';
+        label.textContent = 'Music On';
+        playBirthdayMelody();
+        state.musicLoopTimer = setInterval(() => {
+          if (state.musicEnabled) playBirthdayMelody();
+        }, 12500);
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Music Off';
+        if (state.musicLoopTimer) {
+          clearInterval(state.musicLoopTimer);
+          state.musicLoopTimer = null;
+        }
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       3. PAGE 1 – 4-DIGIT SECRET CODE LOCK LOGIC (1224 + HINT PROMPT)
+       ------------------------------------------------------------------------- */
+    function setupSecretCodeInputs() {
+      const boxes = Array.from(document.querySelectorAll('.code-box'));
+      const feedback = document.getElementById('lock-feedback');
+      const container = document.getElementById('code-inputs-container');
+      const hintPromptBox = document.getElementById('hint-prompt-box');
+
+      const validateCode = () => {
+        const entered = boxes.map((b) => b.value).join('');
+        if (entered.length === 4) {
+          if (entered === state.secretCode) {
+            feedback.textContent = 'Unlocked with love! ❤️';
+            hintPromptBox.classList.add('hidden');
+            playPopSound();
+            triggerCelebrationBurst();
+            setTimeout(() => goToPage(2), 750);
+          } else {
+            feedback.textContent = "Oops! That's not our secret ❤️ Try again!";
+            hintPromptBox.classList.remove('hidden');
+            container.classList.remove('shake-boxes');
+            void container.offsetWidth;
+            container.classList.add('shake-boxes');
+            setTimeout(() => {
+              boxes.forEach((b) => (b.value = ''));
+              boxes[0].focus();
+            }, 550);
+          }
+        }
+      };
+
+      boxes.forEach((box, idx) => {
+        box.addEventListener('input', (e) => {
+          const val = e.target.value.replace(/[^0-9]/g, '');
+          e.target.value = val.slice(-1);
+          feedback.textContent = '';
+
+          if (e.target.value && idx < boxes.length - 1) {
+            boxes[idx + 1].focus();
+          }
+          validateCode();
+        });
+
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !box.value && idx > 0) {
+            boxes[idx - 1].focus();
+          }
+        });
+
+        box.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const pasted = (e.clipboardData || window.clipboardData)
+            .getData('text')
+            .replace(/[^0-9]/g, '')
+            .slice(0, 4);
+          pasted.split('').forEach((char, i) => {
+            if (boxes[i]) boxes[i].value = char;
+          });
+          if (pasted.length > 0) {
+            boxes[Math.min(pasted.length, 3)].focus();
+            validateCode();
+          }
+        });
+      });
+    }
+
+    function revealSecretHint() {
+      playPopSound();
+      document.getElementById('secret-hint-revealed').classList.remove('hidden');
+    }
+
+    /* -------------------------------------------------------------------------
+       4. PAGE 2 & PAGE 3 – ENVELOPE & 3D SCRAPBOOK PAGE FLIPPING
+       ------------------------------------------------------------------------- */
+    let envelopeOpening = false;
+    function openBirthdayEnvelope() {
+      if (envelopeOpening) return;
+      envelopeOpening = true;
+      playPopSound();
+      const env = document.getElementById('birthday-envelope');
+      env.classList.add('opened');
+      setTimeout(() => {
+        goToPage(3);
+        setTimeout(() => {
+          env.classList.remove('opened');
+          envelopeOpening = false;
+        }, 500);
+      }, 1150);
+    }
+
+    function flipAlbumPage(direction) {
+      const nextSpread = state.albumSpread + direction;
+      if (nextSpread < 1 || nextSpread > 3) return;
+
+      playPopSound();
+      const wrapper = document.getElementById('scrapbook-spread-wrapper');
+      const animClass = direction > 0 ? 'flipping-next' : 'flipping-prev';
+      wrapper.classList.remove('flipping-next', 'flipping-prev');
+      void wrapper.offsetWidth;
+      wrapper.classList.add(animClass);
+
+      setTimeout(() => {
+        // Hide current spread pages
+        document.getElementById(`album-s${state.albumSpread}-left`).classList.add('hidden');
+        document.getElementById(`album-s${state.albumSpread}-left`).classList.remove('flex');
+        document.getElementById(`album-s${state.albumSpread}-right`).classList.add('hidden');
+        document.getElementById(`album-s${state.albumSpread}-right`).classList.remove('flex');
+
+        state.albumSpread = nextSpread;
+
+        // Show new spread pages
+        const newLeft = document.getElementById(`album-s${state.albumSpread}-left`);
+        const newRight = document.getElementById(`album-s${state.albumSpread}-right`);
+        newLeft.classList.remove('hidden');
+        newLeft.classList.add('flex');
+        newRight.classList.remove('hidden');
+        newRight.classList.add('flex');
+
+        document.getElementById('album-spread-badge').textContent = `Page ${state.albumSpread} of 3 • Tap Pages to Flip`;
+        document.getElementById('album-prev-btn').disabled = state.albumSpread === 1;
+        document.getElementById('album-next-btn').disabled = state.albumSpread === 3;
+      }, 280);
+    }
+
+    /* -------------------------------------------------------------------------
+       5. PAGE 4 & 5 – ACCEPT YOUR GIFT? (YES / DODGING NO)
+       ------------------------------------------------------------------------- */
+    function dodgeNoButton() {
+      const btn = document.getElementById('no-dodge-btn');
+      const tooltip = document.getElementById('page4-tooltip');
+      const offsetX = (Math.random() > 0.5 ? 1 : -1) * (45 + Math.random() * 55);
+      const offsetY = (Math.random() > 0.5 ? 1 : -1) * (20 + Math.random() * 35);
+      btn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+      tooltip.textContent = 'Are you sure, handsome? 🥺';
+    }
+
+    function clickNoButton() {
+      playPopSound();
+      const msgEl = document.getElementById('funny-no-message');
+      msgEl.textContent = state.funnyMessages[state.noClickCount % state.funnyMessages.length];
+      state.noClickCount++;
+      // Reset dodge position for when he returns
+      document.getElementById('no-dodge-btn').style.transform = 'translate(0, 0)';
+      goToPage(5);
+    }
+
+    function acceptGiftYes() {
+      playPopSound();
+      triggerCelebrationBurst();
+      setTimeout(() => goToPage(6), 450);
+    }
+
+    /* -------------------------------------------------------------------------
+       6. PAGE 6 – GIFT MODALS (LETTER, FLOWERS, MEMORY BOX)
+       ------------------------------------------------------------------------- */
+    function openGiftModal(giftNum) {
+      playPopSound();
+      const modal = document.getElementById(`modal-gift-${giftNum}`);
+      const badge = document.getElementById(`badge-gift-${giftNum}`);
+      if (badge) badge.classList.remove('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGiftModal(giftNum) {
+      const modal = document.getElementById(`modal-gift-${giftNum}`);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function unwrapGift3Box() {
+      playPopSound();
+      const lid = document.getElementById('gift3-lid');
+      lid.classList.add('gift-lid-open');
+      triggerCelebrationBurst();
+      setTimeout(() => {
+        document.getElementById('gift3-closed-stage').classList.add('hidden');
+        document.getElementById('gift3-opened-stage').classList.remove('hidden');
+      }, 650);
+    }
+
+    /* -------------------------------------------------------------------------
+       7. PAGE 7 – COLLECT 20 HEARTS MINI-GAME
+       ------------------------------------------------------------------------- */
+    function startHeartCollectionGame() {
+      stopHeartCollectionGame();
+      state.heartsCollected = 0;
+      updateHeartProgressUI();
+      document.getElementById('heart-game-complete').classList.add('hidden');
+      const arena = document.getElementById('heart-game-arena');
+      arena.innerHTML = '';
+
+      // Spawn decorative non-tappable cute treats (strawberries, bows, flowers, sparkles)
+      const decorItems = ['🍓', '🎀', '🌸', '✨', '🍓', '🎀', '🌺', '✨'];
+      decorItems.forEach((emoji, idx) => {
+        const dec = document.createElement('span');
+        dec.className = 'absolute text-2xl opacity-55 pointer-events-none select-none animate-soft-bounce';
+        dec.textContent = emoji;
+        dec.style.left = `${10 + ((idx * 12) % 82)}%`;
+        dec.style.top = `${12 + ((idx * 19) % 74)}%`;
+        dec.style.animationDelay = `${idx * 0.3}s`;
+        arena.appendChild(dec);
+      });
+
+      // Spawn initial batch of clickable hearts
+      for (let i = 0; i < 6; i++) {
+        spawnGameHeart();
+      }
+
+      state.heartGameInterval = setInterval(() => {
+        const activeHearts = arena.querySelectorAll('.game-heart-btn').length;
+        if (state.heartsCollected < 20 && activeHearts < 9) {
+          spawnGameHeart();
+        }
+      }, 550);
+    }
+
+    function stopHeartCollectionGame() {
+      if (state.heartGameInterval) {
+        clearInterval(state.heartGameInterval);
+        state.heartGameInterval = null;
+      }
+    }
+
+    function spawnGameHeart() {
+      const arena = document.getElementById('heart-game-arena');
+      if (!arena) return;
+
+      const btn = document.createElement('button');
+      const heartEmojis = ['❤️', '💖', '💗', '💓', '💕'];
+      btn.type = 'button';
+      btn.className = 'game-heart-btn absolute z-10 text-3xl sm:text-4xl p-2 cursor-pointer focus:outline-none select-none';
+      btn.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      btn.style.left = `${8 + Math.random() * 78}%`;
+      btn.style.top = `${8 + Math.random() * 72}%`;
+      btn.style.animationDelay = `${Math.random()}s`;
+
+      btn.onclick = () => {
+        if (state.heartsCollected >= 20) return;
+        playPopSound();
+        state.heartsCollected++;
+        updateHeartProgressUI();
+
+        btn.textContent = '✨';
+        btn.style.pointerEvents = 'none';
+        setTimeout(() => btn.remove(), 220);
+
+        if (state.heartsCollected >= 20) {
+          stopHeartCollectionGame();
+          arena.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center animate-pop-in">
+              <span class="text-6xl mb-2">🎂❤️</span>
+              <p class="font-cursive text-4xl text-burgundy">20 / 20 hearts collected!</p>
+            </div>
+          `;
+          triggerCelebrationBurst();
+          document.getElementById('heart-game-complete').classList.remove('hidden');
+        } else {
+          spawnGameHeart();
+        }
+      };
+
+      arena.appendChild(btn);
+    }
+
+    function updateHeartProgressUI() {
+      const pct = Math.min(100, (state.heartsCollected / 20) * 100);
+      document.getElementById('heart-counter-text').textContent = `${state.heartsCollected} / 20 hearts`;
+      document.getElementById('heart-progress-bar').style.width = `${pct}%`;
+    }
+
+    /* -------------------------------------------------------------------------
+       8. PAGE 8 – 5-SECOND COUNTDOWN WISH & CANDLE BLOW INTERACTION
+       ------------------------------------------------------------------------- */
+    function handleCakeClick() {
+      const instruction = document.getElementById('cake-instruction');
+      const actionBtn = document.getElementById('cake-action-btn');
+      const micBtn = document.getElementById('mic-blow-btn');
+      const countdownBadge = document.getElementById('wish-countdown-badge');
+      const countdownNum = document.getElementById('wish-countdown-number');
+      const flames = document.querySelectorAll('.candle-flame');
+
+      if (state.cakeStep === 0) {
+        // Step 1: Candles flicker brightly, prompt wish & start 5-second countdown
+        state.cakeStep = 1;
+        playPopSound();
+        flames.forEach((f) => f.classList.add('wish-mode'));
+        instruction.textContent = 'Make a wish, birthday boy! ❤️';
+        actionBtn.disabled = true;
+        actionBtn.textContent = 'Close your eyes & wish... ✨';
+
+        let count = 5;
+        countdownNum.textContent = count;
+        countdownBadge.classList.remove('hidden');
+
+        state.countdownTimer = setInterval(() => {
+          count--;
+          if (count > 0) {
+            playTone(523.25, 0.12, 'sine', 0.05);
+            countdownNum.textContent = count;
+          } else {
+            clearInterval(state.countdownTimer);
+            countdownBadge.classList.add('hidden');
+            state.cakeStep = 2;
+            instruction.textContent = 'Now blow out the candles! 💨';
+            actionBtn.disabled = false;
+            actionBtn.textContent = 'Blow Out Candles 💨';
+            micBtn.classList.remove('hidden');
+          }
+        }, 1000);
+      } else if (state.cakeStep === 2) {
+        extinguishCandlesAndCelebrate();
+      }
+    }
+
+    function extinguishCandlesAndCelebrate() {
+      if (state.cakeStep === 3) return;
+      state.cakeStep = 3;
+      stopMicrophoneStream();
+
+      const instruction = document.getElementById('cake-instruction');
+      const actionBtn = document.getElementById('cake-action-btn');
+      const micBtn = document.getElementById('mic-blow-btn');
+
+      actionBtn.disabled = true;
+      actionBtn.textContent = 'Making your wish come true... ✨';
+      micBtn.classList.add('hidden');
+
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          playTone(320 - i * 25, 0.2, 'sine', 0.06);
+          const candle = document.getElementById(`candle-${i}`);
+          candle.querySelectorAll('.candle-flame').forEach((f) => f.classList.add('hidden'));
+          candle.querySelectorAll('.candle-smoke').forEach((s) => s.classList.remove('hidden'));
+        }, i * 160);
+      }
+
+      setTimeout(() => {
+        triggerCelebrationBurst();
+        instruction.textContent = 'Woohoo!! Happy 27th Birthday!! 🎉';
+      }, 900);
+
+      setTimeout(() => {
+        goToPage(9);
+      }, 1850);
+    }
+
+    async function enableMicrophoneBlow() {
+      const micBtn = document.getElementById('mic-blow-btn');
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        state.micStream = stream;
+        micBtn.textContent = '🎤 Blow into mic now...';
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const analyser = audioContext.createAnalyser();
+        const microphone = audioContext.createMediaStreamSource(stream);
+        microphone.connect(analyser);
+        analyser.fftSize = 256;
+        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+        const checkBlow = () => {
+          if (state.cakeStep !== 2) return;
+          analyser.getByteFrequencyData(dataArray);
+          const avg = dataArray.reduce((a, b) => a + b, 0) / dataArray.length;
+          if (avg > 45) {
+            extinguishCandlesAndCelebrate();
+          } else {
+            requestAnimationFrame(checkBlow);
+          }
+        };
+        checkBlow();
+      } catch (err) {
+        micBtn.textContent = 'Tap button to blow 💨';
+      }
+    }
+
+    function stopMicrophoneStream() {
+      if (state.micStream) {
+        state.micStream.getTracks().forEach((t) => t.stop());
+        state.micStream = null;
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       9. REPLAY FLOW & CUSTOMIZATION DRAWER (PHOTO UPLOADS & SETTINGS)
+       ------------------------------------------------------------------------- */
+    function replaySurprise() {
+      state.cakeStep = 0;
+      state.heartsCollected = 0;
+      clearInterval(state.countdownTimer);
+      stopMicrophoneStream();
+
+      document.querySelectorAll('.code-box').forEach((b) => (b.value = ''));
+      document.getElementById('lock-feedback').textContent = '';
+      document.getElementById('hint-prompt-box').classList.add('hidden');
+      document.getElementById('secret-hint-revealed').classList.add('hidden');
+
+      // Reset album to spread 1
+      if (state.albumSpread !== 1) {
+        flipAlbumPage(1 - state.albumSpread);
+      }
+
+      // Reset candles on Page 8
+      document.querySelectorAll('.candle-flame').forEach((f) => {
+        f.classList.remove('hidden', 'wish-mode');
+      });
+      document.querySelectorAll('.candle-smoke').forEach((s) => s.classList.add('hidden'));
+      document.getElementById('wish-countdown-badge').classList.add('hidden');
+      document.getElementById('cake-instruction').textContent = 'Click on the cake';
+      const actionBtn = document.getElementById('cake-action-btn');
+      actionBtn.disabled = false;
+      actionBtn.textContent = 'Click on the cake 🎂';
+      document.getElementById('mic-blow-btn').classList.add('hidden');
+
+      // Reset Gift 3 box
+      document.getElementById('gift3-lid').classList.remove('gift-lid-open');
+      document.getElementById('gift3-closed-stage').classList.remove('hidden');
+      document.getElementById('gift3-opened-stage').classList.add('hidden');
+
+      goToPage(1);
+    }
+
+    function openCustomizeModal() {
+      document.getElementById('custom-code-input').value = state.secretCode;
+      document.getElementById('custom-age-input').value = state.age;
+      const modal = document.getElementById('customize-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById('customize-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveCustomizations() {
+      const codeVal = document.getElementById('custom-code-input').value.replace(/[^0-9]/g, '');
+      const ageVal = document.getElementById('custom-age-input').value.trim();
+
+      if (codeVal.length === 4) {
+        state.secretCode = codeVal;
+        try { localStorage.setItem('bday_secret_code_4', codeVal); } catch (e) {}
+      }
+
+      if (ageVal) {
+        state.age = ageVal;
+        document.getElementById('display-age').textContent = ageVal;
+        try { localStorage.setItem('bday_age', ageVal); } catch (e) {}
+      }
+
+      playPopSound();
+      closeCustomizeModal();
+    }
+
+    function loadSavedSettings() {
+      try {
+        const savedCode = localStorage.getItem('bday_secret_code_4');
+        const savedAge = localStorage.getItem('bday_age');
+        if (savedCode && savedCode.length === 4) {
+          state.secretCode = savedCode;
+        }
+        if (savedAge) {
+          state.age = savedAge;
+          document.getElementById('display-age').textContent = savedAge;
+        }
+      } catch (e) {}
+    }
+
+    function loadSavedPhotos() {
+      const slots = [
+        'coupleMain', 'album2', 'album3',
+        'letterHim1', 'letterHim2',
+        'him1', 'him2', 'him3',
+        'mem1', 'mem2', 'mem3'
+      ];
+      slots.forEach((slot) => {
+        try {
+          const dataUrl = localStorage.getItem(`bday_photo_${slot}`);
+          if (dataUrl) {
+            applyPhotoToSlot(slot, dataUrl);
+          }
+        } catch (e) {}
+      });
+    }
+
+    function applyPhotoToSlot(slotKey, dataUrl) {
+      const imgEl = document.getElementById(`photo-${slotKey}`);
+      const placeholderEl = document.getElementById(`placeholder-${slotKey}`);
+      if (imgEl) {
+        imgEl.src = dataUrl;
+        imgEl.classList.remove('hidden');
+      }
+      if (placeholderEl) {
+        placeholderEl.classList.add('hidden');
+      }
+    }
+
+    /* Photo Upload Handler */
+    function triggerPhotoUpload(slotKey) {
+      state.activeUploadTarget = slotKey;
+      const input = document.getElementById('shared-photo-input');
+      input.value = '';
+      input.click();
+    }
+
+    document.getElementById('shared-photo-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !state.activeUploadTarget) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
+        applyPhotoToSlot(state.activeUploadTarget, dataUrl);
+        try {
+          localStorage.setItem(`bday_photo_${state.activeUploadTarget}`, dataUrl);
+        } catch (err) {}
+        playPopSound();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    /* -------------------------------------------------------------------------
+       10. CONFETTI & HEART BURST CANVAS ENGINE
+       ------------------------------------------------------------------------- */
+    const canvas = document.getElementById('celebration-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animFrameId = null;
+
+    function resizeConfettiCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function triggerCelebrationBurst() {
+      const colors = ['#6B1325', '#80182D', '#D88C9A', '#D4AF37', '#F4DCE0', '#FF6B8B'];
+      for (let i = 0; i < 85; i++) {
+        particles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -4 - Math.random() * 10,
+          size: 7 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          isHeart: Math.random() > 0.45,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.15,
+          alpha: 1
+        });
+      }
+      if (!animFrameId) {
+        renderConfettiLoop();
+      }
+    }
+
+    function drawHeartShape(x, y, size, color, rotation, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.4, 0, size);
+      ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.4, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderConfettiLoop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.25; // gravity
+        p.rotation += p.vRot;
+        p.alpha -= 0.008;
+
+        if (p.alpha > 0) {
+          if (p.isHeart) {
+            drawHeartShape(p.x, p.y, p.size * 1.4, p.color, p.rotation, p.alpha);
+          } else {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          }
+        }
+      });
+
+      particles = particles.filter((p) => p.alpha > 0 && p.y < canvas.height + 40);
+
+      if (particles.length > 0) {
+        animFrameId = requestAnimationFrame(renderConfettiLoop);
+      } else {
+        animFrameId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+  </script>
+</body>
+</html>
